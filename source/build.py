@@ -1,15 +1,19 @@
 import os, json, shutil, html
-OUT="/home/claude/build/out"; SRC="/home/claude/photo-site/site"
-shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT+"/assets/fonts")
-shutil.copy("site.css", OUT+"/assets/site.css")
-F={"newsreader-400":"/home/claude/resume/package/files/newsreader-latin-400-normal.woff2","newsreader-500":"/home/claude/resume/package/files/newsreader-latin-500-normal.woff2","inter-400":"/home/claude/resume/inter/package/files/inter-latin-400-normal.woff2","inter-500":"/home/claude/resume/inter/package/files/inter-latin-500-normal.woff2"}
-for k,v in F.items(): shutil.copy(v, f"{OUT}/assets/fonts/{k}.woff2")
-shutil.copy("/home/claude/resume/David_Pearl_Resume.pdf", OUT+"/resume.pdf")
-shutil.copytree(SRC+"/photos/img", OUT+"/photos/img")
-os.makedirs(OUT+"/assets/img")
-for f in os.listdir("/home/claude/bare"): shutil.copy("/home/claude/bare/"+f, OUT+"/assets/img/"+f)
 from PIL import Image
-for n in ["uw_home2","uw_steps2"]: Image.open(f"/home/claude/{n}.png").convert("RGB").save(f"{OUT}/assets/img/{n}.webp",quality=88)
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRCDIR=ROOT+"/source"; OUT=ROOT+"/site"
+# wipe the built site but keep processed photos
+for n in os.listdir(OUT) if os.path.isdir(OUT) else []:
+    if n=="photos": 
+        for m in os.listdir(OUT+"/photos"):
+            if m!="img": p=OUT+"/photos/"+m; shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+        continue
+    p=OUT+"/"+n; shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+os.makedirs(OUT+"/assets",exist_ok=True)
+shutil.copy(SRCDIR+"/site.css", OUT+"/assets/site.css")
+shutil.copytree(SRCDIR+"/static/fonts", OUT+"/assets/fonts")
+shutil.copytree(SRCDIR+"/static/img", OUT+"/assets/img")
+shutil.copy(SRCDIR+"/static/resume.pdf", OUT+"/resume.pdf")
 
 FADE='<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll(".card img,.grid img,.dec img,.hero img").forEach(function(i){if(i.complete)return;i.classList.add("fade");i.addEventListener("load",function(){i.classList.add("in")},{once:true})})})();</script>'
 EMAIL="davidpearlux@gmail.com"; LI="https://www.linkedin.com/in/davidpearlux"
@@ -140,8 +144,8 @@ for i,c in enumerate(CASES):
     write(f"/work/{c['slug']}/index.html", page)
 
 # PHOTOS
-data=json.loads(open(SRC+"/photos/photos.js").read().split("=",1)[1].rstrip().rstrip(";"))
-PLACES=[("mexico-city","Mexico City","Mexico","2026","img-e2803"),("marrakesh","Marrakesh","Morocco","2024","img-0446")]
+data={"photos":json.load(open(SRCDIR+"/photos.json"))}
+PLACES=[(a["slug"],a["name"],a["country"],a["year"],a["cover"]) for a in json.load(open(SRCDIR+"/albums.json"))]
 aside_ph=lambda cur: f'''<div class="side">{nav("Photos")}<div class="name"><h1>Photos</h1><div>David Pearl</div></div>
 <p class="lede">Pictures from the places I travel, one album per place.</p>
 <nav class="albums" aria-label="Places">'''+"".join(f'<a href="/photos/{s}/"{" aria-current=\"page\"" if s==cur else ""}><span>{n}</span><span class="muted">{y}</span></a>' for s,n,c,y,_ in PLACES)+f'</nav>{links}<div class="loc small muted">Centennial, Colorado</div></div>'
