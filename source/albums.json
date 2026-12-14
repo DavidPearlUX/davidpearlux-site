@@ -12,8 +12,7 @@
      "Gaba",
      "Maizajo",
      "Tacos Orinoco",
-     "Choza",
-     "A Mesa Puesta"
+     "Choza"
     ]
    },
    {
@@ -35,7 +34,8 @@
     "label": "Shop",
     "items": [
      "Utilitario Mexicano",
-     "San Germán Cerámica"
+     "San Germán Cerámica",
+     "A Mesa Puesta"
     ]
    }
   ]
