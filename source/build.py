@@ -22,7 +22,18 @@ def nav(cur):
     items=[("Work","/"),("Photos","/photos/"),("Resume","/resume.pdf")]
     return '<nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><span class="mark" aria-hidden="true"></span></a>'+"".join(f'<a href="{u}"{" aria-current=\"page\"" if n==cur else ""}>{n}</a>' for n,u in items)+'</nav>'
 links=f'<p><a href="mailto:{EMAIL}">Email</a> / <a href="{LI}">LinkedIn</a> / <a href="/resume.pdf">Resume (PDF)</a></p>'
+
+SITE="https://davidpearlux.com"
+PERSON={"@context":"https://schema.org","@type":"Person","name":"David Pearl","alternateName":"David Pearl UX","url":SITE+"/","jobTitle":"Staff Product Designer","email":"mailto:davidpearlux@gmail.com","image":SITE+"/assets/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Centennial","addressRegion":"CO","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Washington"},"knowsAbout":["UX design","Product design","Usability research","Service design","Health services","Accessibility"],"sameAs":["https://www.linkedin.com/in/davidpearlux","https://github.com/DavidPearlUX"]}
+PAGES=[]
+def seo(path,s):
+    url=SITE+path.replace("index.html","")
+    PAGES.append(url)
+    extra=f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="David Pearl, UX"><meta property="og:image" content="{SITE}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="David Pearl"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+    if path=="/index.html": extra+='<script type="application/ld+json">'+json.dumps(PERSON)+'</script>'
+    return s.replace('<link rel="stylesheet"',extra+'<link rel="stylesheet"',1)
 def write(path, s):
+    s=seo(path,s) if path!="/404.html" else s.replace("<head>","<head><meta name=\"robots\" content=\"noindex\">")
     os.makedirs(os.path.dirname(OUT+path), exist_ok=True); open(OUT+path,"w").write(s+FADE+"</body></html>\n")
 
 CASES=[
@@ -97,7 +108,7 @@ ALT={c["card"]:c["h1"] for c in CASES}
 # HOME
 cards="".join(f'''<a class="card" href="/work/{c["slug"]}/"><div class="frame"><img src="/assets/img/{c["card"]}.webp" alt="" loading="lazy"{' style="width:80%"' if c.get("wide") else ""}></div><div class="body"><span class="t">{c["h1"]}</span><span class="small muted">{c["meta"]}</span><div class="tags">{"".join(f"<span>{t}</span>" for t in c["tags"])}</div></div></a>''' for c in CASES)
 more="".join(f'<details><summary><b>{a}</b><span>{b}</span><i aria-hidden="true"></i></summary>{f'<p class="facts">{f}</p>' if f else ''}'+"".join(f"<p>{x}</p>" for x in ps)+'</details>' for a,b,f,ps in MORE)
-home=head("David Pearl, Staff Product Designer","Staff product designer. Nine years designing health services for the government, from usability studies to the flows that come out of them.")+f'''<div class="layout"><div class="side">{nav("Work")}
+home=head("David Pearl, UX and Product Designer","Staff product designer. Nine years designing health services for the government, from usability studies to the flows that come out of them.")+f'''<div class="layout"><div class="side">{nav("Work")}
 <div class="name"><h1>David Pearl</h1><div>Staff Product Designer</div></div>
 <p class="lede">I&#39;ve spent nine years designing health services for the government. I plan and moderate the usability studies, then design the flows that come out of them.</p>
 <p style="max-width:36ch">Right now I design how Veterans book medical appointments for the Department of Veterans Affairs.</p>
@@ -161,3 +172,9 @@ for s,n,c,y,_ in PLACES:
     write(f"/photos/{s}/index.html", pg)
 write("/404.html", head("Page not found | David Pearl","Page not found")+f'<div class="layout"><div class="side">{nav("")}</div><main id="main"><h1 style="font-size:31px">This page moved or doesn&#39;t exist</h1><p>Go to <a href="/">case studies</a> or <a href="/photos/">photos</a>.</p></main></div>')
 print("built")
+
+open(OUT+"/robots.txt","w").write("User-agent: *\nAllow: /\nSitemap: https://davidpearlux.com/sitemap.xml\n")
+open(OUT+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{u}</loc></url>" for u in PAGES)+'<url><loc>https://davidpearlux.com/resume.pdf</loc></url></urlset>\n')
+open(OUT+"/favicon.svg","w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 3c7 0 13 5 13 12.5S23.5 29 16 29 3 24 3 16.5 9 3 16 3z" fill="#9A3B1C"/></svg>')
+im=Image.open(OUT+"/photos/img/mexico-city/img-e2803.webp").convert("RGB");w,h=im.size;t=int(w*630/1200);im.crop((0,(h-t)//2,w,(h-t)//2+t)).resize((1200,630)).save(OUT+"/assets/og.jpg",quality=85)
+print("seo files written")
