@@ -141,7 +141,7 @@ for i,c in enumerate(CASES):
 
 # PHOTOS
 data=json.loads(open(SRC+"/photos/photos.js").read().split("=",1)[1].rstrip().rstrip(";"))
-PLACES=[("mexico-city","Mexico City","Mexico","2026","img-e2803")]
+PLACES=[("mexico-city","Mexico City","Mexico","2026","img-e2803"),("marrakesh","Marrakesh","Morocco","2024","img-0446")]
 aside_ph=lambda cur: f'''<div class="side">{nav("Photos")}<div class="name"><h1>Photos</h1><div>David Pearl</div></div>
 <p class="lede">Pictures from the places I travel, one album per place.</p>
 <nav class="albums" aria-label="Places">'''+"".join(f'<a href="/photos/{s}/"{" aria-current=\"page\"" if s==cur else ""}><span>{n}</span><span class="muted">{y}</span></a>' for s,n,c,y,_ in PLACES)+f'</nav>{links}<div class="loc small muted">Centennial, Colorado</div></div>'
