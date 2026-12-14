@@ -7,6 +7,13 @@
   "cover": "img-e2803"
  },
  {
+  "slug": "prague",
+  "name": "Prague",
+  "country": "Czech Republic",
+  "year": "2025",
+  "cover": "img-1349"
+ },
+ {
   "slug": "marrakesh",
   "name": "Marrakesh",
   "country": "Morocco",
