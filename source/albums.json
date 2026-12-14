@@ -48,7 +48,39 @@
   "name": "Madrid and Barcelona",
   "country": "Spain",
   "year": "2026",
-  "cover": "img-7101"
+  "cover": "img-7101",
+  "recs": [
+   {
+    "label": "Eat",
+    "items": [
+     "Bar Pimentel",
+     "Chocolatería San Ginés",
+     "The Paella Club",
+     "Pan y Pepinillos Café",
+     "Lamiak Cava Baja"
+    ]
+   },
+   {
+    "label": "Drink",
+    "items": [
+     "La Santoría Cocktail Bar",
+     "Petit Nomad"
+    ]
+   },
+   {
+    "label": "See",
+    "items": [
+     "Park Güell",
+     "Museo del Prado"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
+     "Scalpers"
+    ]
+   }
+  ]
  },
  {
   "slug": "prague",
