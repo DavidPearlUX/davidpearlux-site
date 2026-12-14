@@ -4,7 +4,41 @@
   "name": "Mexico City",
   "country": "Mexico",
   "year": "2026",
-  "cover": "img-e2803"
+  "cover": "img-e2803",
+  "recs": [
+   {
+    "label": "Eat",
+    "items": [
+     "Gaba",
+     "Maizajo",
+     "Tacos Orinoco",
+     "Choza",
+     "A Mesa Puesta"
+    ]
+   },
+   {
+    "label": "Drink",
+    "items": [
+     "El Minutito Café",
+     "Tostador 1",
+     "La Once Mil"
+    ]
+   },
+   {
+    "label": "See",
+    "items": [
+     "Frida Kahlo's house",
+     "Lucha libre show"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
+     "Utilitario Mexicano",
+     "San Germán Cerámica"
+    ]
+   }
+  ]
  },
  {
   "slug": "madrid-and-barcelona",

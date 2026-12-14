@@ -145,17 +145,26 @@ for i,c in enumerate(CASES):
 
 # PHOTOS
 data={"photos":json.load(open(SRCDIR+"/photos.json"))}
-PLACES=[(a["slug"],a["name"],a["country"],a["year"],a["cover"]) for a in json.load(open(SRCDIR+"/albums.json"))]
+ALB=json.load(open(SRCDIR+"/albums.json"))
+RECS={a["slug"]:a.get("recs",[]) for a in ALB}
+PLACES=[(a["slug"],a["name"],a["country"],a["year"],a["cover"]) for a in ALB]
 aside_ph=lambda cur: f'''<div class="side">{nav("Photos")}<div class="name"><h1>Photos</h1><div>David Pearl</div></div>
-<p class="lede">Pictures from the places I travel, one album per place.</p>
+<p class="lede">Pictures from the places I travel.</p>
 <nav class="albums" aria-label="Places">'''+"".join(f'<a href="/photos/{s}/"{" aria-current=\"page\"" if s==cur else ""}><span>{n}</span><span class="muted">{y}</span></a>' for s,n,c,y,_ in PLACES)+f'</nav>{links}<div class="loc small muted">Centennial, Colorado</div></div>'
-STACKJS='<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("[data-stack]").forEach(function(st){var im=st.querySelectorAll("img"),i=0,t=null;if(im.length<2)return;function go(n){im[i].classList.remove("on");i=n%im.length;im[i].classList.add("on")}function start(){if(t)return;go(i+1);t=setInterval(function(){go(i+1)},1100)}function stop(){clearInterval(t);t=null;go(0)}var a=st.closest("a");if(matchMedia("(hover: hover)").matches){a.addEventListener("pointerenter",start);a.addEventListener("pointerleave",stop);a.addEventListener("focus",start);a.addEventListener("blur",stop)}else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();var n=0;var r=setInterval(function(){go(i+1);if(++n>=im.length){clearInterval(r)}},1100)}},{threshold:.6});io.observe(st)}})})();</script>'
+STACKJS='<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("[data-stack]").forEach(function(st){var im=st.querySelectorAll("img"),i=0,t=null;if(im.length<2)return;function go(n){im[i].classList.remove("on");i=n%im.length;im[i].classList.add("on")}function start(){if(t)return;go(i+1);t=setInterval(function(){go(i+1)},2400)}function stop(){clearInterval(t);t=null;go(0)}var a=st.closest("a");if(matchMedia("(hover: hover)").matches){a.addEventListener("pointerenter",start);a.addEventListener("pointerleave",stop);a.addEventListener("focus",start);a.addEventListener("blur",stop)}else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();var n=0;var r=setInterval(function(){go(i+1);if(++n>=im.length){clearInterval(r)}},2400)}},{threshold:.6});io.observe(st)}})})();</script>'
+
+import urllib.parse
+def recs_html(s,n):
+    out='<aside class="recs" aria-labelledby="recs-h"><h3 id="recs-h">My picks</h3>'
+    for g in RECS[s]:
+        out+=f'<div><h4>{g["label"]}</h4><ul>'+"".join(f'<li><a href="https://www.google.com/maps/search/?api=1&amp;query={urllib.parse.quote(i+", "+n)}" rel="noopener">{html.escape(i)}</a></li>' for i in g["items"])+'</ul></div>'
+    return out+'<p class="small muted">Links open in Google Maps.</p></aside>'
 def stack(s,cv):
     ps=[p for p in data["photos"] if p["album"]==s]
     picks=[cv]+[p["thumb"].split("/")[-1].replace("-thumb.webp","") for p in ps if cv not in p["thumb"]][1:9:2][:3]
     return '<div class="stack" data-stack>'+"".join(f'<img src="/photos/img/{s}/{n}-thumb.webp" alt="" loading="lazy"{" class=\"on\"" if k==0 else ""}>' for k,n in enumerate(picks))+'</div>'
 idx="".join(f'<a class="place" href="/photos/{s}/">{stack(s,cv)}<div><div class="serif">{n}</div><div class="small muted">{c}, {y}. {sum(1 for p in data["photos"] if p["album"]==s)} photos</div></div></a>' for s,n,c,y,cv in PLACES)
-write("/photos/index.html", head("Photos | David Pearl","Pictures from the places David Pearl travels, one album per place.")+f'<div class="layout">{aside_ph(None)}<main id="main"><section style="display:flex;flex-direction:column;gap:24px"><h2 class="sec-h">Places</h2><div class="places">{idx}</div></section></main></div>'+STACKJS)
+write("/photos/index.html", head("Photos | David Pearl","Pictures from the places David Pearl travels.")+f'<div class="layout">{aside_ph(None)}<main id="main"><section style="display:flex;flex-direction:column;gap:24px"><h2 class="sec-h">Places</h2><div class="places">{idx}</div></section></main></div>'+STACKJS)
 JS='''<script>(function(){var b=[].slice.call(document.querySelectorAll(".grid button")),box=document.querySelector(".box"),img=box.querySelector("img"),cap=box.querySelector(".c"),i=0,last;
 function show(n){i=(n+b.length)%b.length;img.style.opacity=0;var s=b[i].dataset.full;var pre=new Image();pre.onload=function(){img.src=s;img.style.opacity=1};pre.src=s;img.alt=b[i].querySelector("img").alt;cap.textContent=(i+1)+" of "+b.length}
 function open(n){last=document.activeElement;show(n);box.hidden=false;box.querySelector(".x").focus();document.body.style.overflow="hidden"}
@@ -171,7 +180,7 @@ for s,n,c,y,_ in PLACES:
     grid="".join(f'<button type="button" data-full="/photos/{p["full"]}" aria-label="Open photo {k+1} of {len(ps)}"><img src="/photos/{p["thumb"]}" alt="" width="{p["w"]}" height="{p["h"]}" loading="lazy"></button>' for k,p in enumerate(ps))
     pg=head(f"{n} | Photos | David Pearl",f"Photos from {n}, {c}, {y}.")+f'''<div class="layout">{aside_ph(s)}<main id="main"><section style="display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><div><h2 class="serif" style="font-size:31px;line-height:1.15">{n}</h2><span class="small muted">{c}, {y}. {len(ps)} photos</span></div><a class="small" href="/photos/">All places</a></div>
-<div class="grid">{grid}</div></section></main></div>
+{'<div class="album">' if RECS.get(s) else ''}<div class="grid">{grid}</div>{recs_html(s,n) if RECS.get(s) else ''}{'</div>' if RECS.get(s) else ''}</section></main></div>
 <div class="box" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><img src="" alt=""><button class="x" type="button">Close</button><button class="p" type="button" aria-label="Previous photo">←</button><button class="n" type="button" aria-label="Next photo">→</button><div class="c" aria-live="polite"></div></div>{JS}'''
     write(f"/photos/{s}/index.html", pg)
 write("/404.html", head("Page not found | David Pearl","Page not found")+f'<div class="layout"><div class="side">{nav("")}</div><main id="main"><h1 style="font-size:31px">This page moved or doesn&#39;t exist</h1><p>Go to <a href="/">case studies</a> or <a href="/photos/">photos</a>.</p></main></div>')
