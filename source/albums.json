@@ -7,6 +7,13 @@
   "cover": "img-e2803"
  },
  {
+  "slug": "madrid-and-barcelona",
+  "name": "Madrid and Barcelona",
+  "country": "Spain",
+  "year": "2026",
+  "cover": "img-7101"
+ },
+ {
   "slug": "prague",
   "name": "Prague",
   "country": "Czech Republic",
