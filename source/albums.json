@@ -141,6 +141,48 @@
   "name": "Marrakesh",
   "country": "Morocco",
   "year": "2024",
-  "cover": "img-0446"
+  "cover": "img-0446",
+  "recs": [
+   {
+    "label": "Eat",
+    "items": [
+     "Café Clock",
+     "Food stall 14 for fried seafood, Jemaa el-Fnaa|Jemaa el-Fnaa, Marrakesh",
+     "Snail stall 3, Jemaa el-Fnaa|Jemaa el-Fnaa, Marrakesh",
+     "L'mida",
+     "Sabich",
+     "Restaurant Omega 3 (Tangier)|Restaurant Omega 3, Tangier"
+    ]
+   },
+   {
+    "label": "Drink",
+    "items": [
+     "Café des Épices",
+     "Bacha Coffee"
+    ]
+   },
+   {
+    "label": "See",
+    "items": [
+     "Jardin Majorelle",
+     "YSL Museum|Musée Yves Saint Laurent, Marrakesh",
+     "Bahia Palace"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
+     "Mustapha Blaoui",
+     "Leather Cherif"
+    ]
+   },
+   {
+    "label": "Stay",
+    "items": [
+     "Riad Meriem",
+     "Dar Tanja (Tangier)|Dar Tanja, Tangier"
+    ]
+   }
+  ]
  }
 ]

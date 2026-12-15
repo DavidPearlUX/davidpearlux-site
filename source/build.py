@@ -158,7 +158,7 @@ import urllib.parse
 def recs_html(s,n):
     out='<aside class="recs" aria-labelledby="recs-h"><h3 id="recs-h">My picks</h3>'
     for g in RECS[s]:
-        out+=f'<div><h4>{g["label"]}</h4><ul>'+"".join(f'<li><a href="https://www.google.com/maps/search/?api=1&amp;query={urllib.parse.quote(i+", "+n)}" rel="noopener">{html.escape(i)}</a></li>' for i in g["items"])+'</ul></div>'
+        out+=f'<div><h4>{g["label"]}</h4><ul>'+"".join(f'<li><a href="https://www.google.com/maps/search/?api=1&amp;query={urllib.parse.quote((i.split("|")[1] if "|" in i else i+", "+n))}" rel="noopener">{html.escape(i.split("|")[0])}</a></li>' for i in g["items"])+'</ul></div>'
     return out+'<p class="small muted">Links open in Google Maps.</p></aside>'
 def stack(s,cv):
     ps=[p for p in data["photos"] if p["album"]==s]
