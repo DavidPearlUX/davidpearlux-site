@@ -98,7 +98,42 @@
   "name": "Prague",
   "country": "Czech Republic",
   "year": "2025",
-  "cover": "img-1349"
+  "cover": "img-1349",
+  "recs": [
+   {
+    "label": "Eat",
+    "items": [
+     "Kantýna",
+     "The Eatery",
+     "Pork's"
+    ]
+   },
+   {
+    "label": "Drink",
+    "items": [
+     "Café Rudolf"
+    ]
+   },
+   {
+    "label": "See",
+    "items": [
+     "Prague Castle",
+     "National Gallery"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
+     "Situs Furniture"
+    ]
+   },
+   {
+    "label": "Stay",
+    "items": [
+     "Golden Angel Suites"
+    ]
+   }
+  ]
  },
  {
   "slug": "marrakesh",
