@@ -165,7 +165,7 @@ def stack(s,cv):
     ps=[p for p in data["photos"] if p["album"]==s]
     picks=[cv]+[p["thumb"].split("/")[-1].replace("-thumb.webp","") for p in ps if cv not in p["thumb"]][1:9:2][:3]
     return '<div class="stack" data-stack>'+"".join(f'<img src="/photos/img/{s}/{n}-thumb.webp" alt="" loading="lazy"{" class=\"on\"" if k==0 else ""}>' for k,n in enumerate(picks))+'</div>'
-idx="".join(f'<a class="place" href="/photos/{s}/">{stack(s,cv)}<div><div class="serif">{n}</div><div class="small muted">{c}, {y}. {sum(1 for p in data["photos"] if p["album"]==s)} photos</div></div></a>' for s,n,c,y,cv in PLACES)
+idx="".join(f'<a class="place" href="/photos/{s}/">{stack(s,cv)}<div><div class="serif">{n}</div><div class="serif sub">{c}</div><div class="small muted">{y}. {sum(1 for p in data["photos"] if p["album"]==s)} photos</div></div></a>' for s,n,c,y,cv in PLACES)
 write("/photos/index.html", head("Photos | David Pearl","Pictures from the places David Pearl travels.")+f'<div class="layout">{aside_ph(None)}<main id="main"><section style="display:flex;flex-direction:column;gap:24px"><h2 class="sec-h">Places</h2><div class="places">{idx}</div></section></main></div>'+STACKJS)
 JS='''<script>(function(){var b=[].slice.call(document.querySelectorAll(".grid button")),box=document.querySelector(".box"),img=box.querySelector("img"),cap=box.querySelector(".c"),i=0,last;
 function show(n){i=(n+b.length)%b.length;img.style.opacity=0;var s=b[i].dataset.full;var pre=new Image();pre.onload=function(){img.src=s;img.style.opacity=1};pre.src=s;img.alt=b[i].querySelector("img").alt;cap.textContent=(i+1)+" of "+b.length}
@@ -181,7 +181,7 @@ for s,n,c,y,_ in PLACES:
     ps=[p for p in data["photos"] if p["album"]==s]
     grid="".join(f'<button type="button" data-full="/photos/{p["full"]}" aria-label="Open photo {k+1} of {len(ps)}"><img src="/photos/{p["thumb"]}" alt="" width="{p["w"]}" height="{p["h"]}" loading="lazy"></button>' for k,p in enumerate(ps))
     pg=head(f"{n} | Photos | David Pearl",f"Photos from {n}, {c}, {y}.")+f'''<div class="layout">{aside_ph(s)}<main id="main"><section style="display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><div><h2 class="serif" style="font-size:31px;line-height:1.15">{n}</h2><span class="small muted">{c}, {y}. {len(ps)} photos</span></div><a class="small" href="/photos/">All places</a></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><div><h2 class="serif" style="font-size:31px;line-height:1.15">{n}</h2><div class="serif sub" style="font-size:31px;line-height:1.15">{c}</div><span class="small muted">{y}. {len(ps)} photos</span></div><a class="small" href="/photos/">All places</a></div>
 {'<div class="album">' if RECS.get(s) else ''}<div class="grid">{grid}</div>{recs_html(s,MAPAREA[s]) if RECS.get(s) else ''}{'</div>' if RECS.get(s) else ''}</section></main></div>
 <div class="box" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><img src="" alt=""><button class="x" type="button">Close</button><button class="p" type="button" aria-label="Previous photo">←</button><button class="n" type="button" aria-label="Next photo">→</button><div class="c" aria-live="polite"></div></div>{JS}'''
     write(f"/photos/{s}/index.html", pg)

@@ -1,8 +1,8 @@
 [
  {
   "slug": "mexico-city",
-  "name": "Mexico City",
-  "country": "Mexico",
+  "name": "Mexico",
+  "country": "Mexico City",
   "year": "2026",
   "cover": "img-e2803",
   "recs": [
@@ -26,27 +26,23 @@
     ]
    },
    {
-    "label": "See",
+    "label": "Do",
     "items": [
      "Frida Kahlo's house",
      "Lucha libre show",
-     "Anthropology Museum"
-    ]
-   },
-   {
-    "label": "Shop",
-    "items": [
+     "Anthropology Museum",
      "Utilitario Mexicano",
      "San Germán Cerámica",
      "A Mesa Puesta"
     ]
    }
-  ]
+  ],
+  "mapArea": "Mexico City"
  },
  {
   "slug": "madrid-and-barcelona",
-  "name": "Madrid and Barcelona",
-  "country": "Spain",
+  "name": "Spain",
+  "country": "Madrid and Barcelona",
   "year": "2026",
   "cover": "img-7101",
   "recs": [
@@ -71,32 +67,23 @@
     ]
    },
    {
-    "label": "See",
+    "label": "Do",
     "items": [
      "Park Güell",
-     "Museo del Prado"
-    ]
-   },
-   {
-    "label": "Shop",
-    "items": [
+     "Museo del Prado",
      "Scalpers",
      "El Corte Inglés",
-     "Zara Origins"
-    ]
-   },
-   {
-    "label": "Stay",
-    "items": [
+     "Zara Origins",
      "Hotel Pulitzer"
     ]
    }
-  ]
+  ],
+  "mapArea": "Spain"
  },
  {
   "slug": "prague",
-  "name": "Prague",
-  "country": "Czech Republic",
+  "name": "Czech Republic",
+  "country": "Prague",
   "year": "2025",
   "cover": "img-1349",
   "recs": [
@@ -116,25 +103,16 @@
     ]
    },
    {
-    "label": "See",
+    "label": "Do",
     "items": [
      "Prague Castle",
-     "National Gallery"
-    ]
-   },
-   {
-    "label": "Shop",
-    "items": [
-     "Situs Furniture"
-    ]
-   },
-   {
-    "label": "Stay",
-    "items": [
+     "National Gallery",
+     "Situs Furniture",
      "Golden Angel Suites"
     ]
    }
-  ]
+  ],
+  "mapArea": "Prague"
  },
  {
   "slug": "marrakesh",
@@ -162,23 +140,13 @@
     ]
    },
    {
-    "label": "See",
+    "label": "Do",
     "items": [
      "Jardin Majorelle",
      "YSL Museum|Musée Yves Saint Laurent, Marrakesh",
-     "Bahia Palace"
-    ]
-   },
-   {
-    "label": "Shop",
-    "items": [
+     "Bahia Palace",
      "Mustapha Blaoui",
-     "Leather Cherif"
-    ]
-   },
-   {
-    "label": "Stay",
-    "items": [
+     "Leather Cherif",
      "Riad Merriem",
      "Dar Tanja|Dar Tanja, Tangier"
     ]

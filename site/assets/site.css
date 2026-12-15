@@ -160,3 +160,6 @@ html{scroll-padding-top:72px}
 .recs li{padding:4px 0}
 .recs a{text-decoration:none}.recs a:hover{text-decoration:underline}
 @media (max-width:1023px){.album{display:flex;flex-direction:column;gap:32px}.recs{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}.recs h3,.recs>p{grid-column:1/-1}}
+.serif.sub{color:var(--muted)}
+.place .serif.sub{font-size:31px;line-height:1.15}
+@media (max-width:1023px){.place .serif.sub{font-size:25px}}
