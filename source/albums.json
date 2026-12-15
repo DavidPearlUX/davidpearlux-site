@@ -138,8 +138,8 @@
  },
  {
   "slug": "marrakesh",
-  "name": "Marrakesh",
-  "country": "Morocco",
+  "name": "Morocco",
+  "country": "Marrakesh and Tangier",
   "year": "2024",
   "cover": "img-0446",
   "recs": [
@@ -183,6 +183,7 @@
      "Dar Tanja (Tangier)|Dar Tanja, Tangier"
     ]
    }
-  ]
+  ],
+  "mapArea": "Marrakesh"
  }
 ]

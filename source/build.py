@@ -147,6 +147,7 @@ for i,c in enumerate(CASES):
 data={"photos":json.load(open(SRCDIR+"/photos.json"))}
 ALB=json.load(open(SRCDIR+"/albums.json"))
 RECS={a["slug"]:a.get("recs",[]) for a in ALB}
+MAPAREA={a["slug"]:a.get("mapArea",a["name"]) for a in ALB}
 PLACES=[(a["slug"],a["name"],a["country"],a["year"],a["cover"]) for a in ALB]
 aside_ph=lambda cur: f'''<div class="side">{nav("Photos")}<div class="name"><h1>Photos</h1><div>David Pearl</div></div>
 <p class="lede">Pictures from the places I travel.</p>
@@ -181,7 +182,7 @@ for s,n,c,y,_ in PLACES:
     grid="".join(f'<button type="button" data-full="/photos/{p["full"]}" aria-label="Open photo {k+1} of {len(ps)}"><img src="/photos/{p["thumb"]}" alt="" width="{p["w"]}" height="{p["h"]}" loading="lazy"></button>' for k,p in enumerate(ps))
     pg=head(f"{n} | Photos | David Pearl",f"Photos from {n}, {c}, {y}.")+f'''<div class="layout">{aside_ph(s)}<main id="main"><section style="display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><div><h2 class="serif" style="font-size:31px;line-height:1.15">{n}</h2><span class="small muted">{c}, {y}. {len(ps)} photos</span></div><a class="small" href="/photos/">All places</a></div>
-{'<div class="album">' if RECS.get(s) else ''}<div class="grid">{grid}</div>{recs_html(s,n) if RECS.get(s) else ''}{'</div>' if RECS.get(s) else ''}</section></main></div>
+{'<div class="album">' if RECS.get(s) else ''}<div class="grid">{grid}</div>{recs_html(s,MAPAREA[s]) if RECS.get(s) else ''}{'</div>' if RECS.get(s) else ''}</section></main></div>
 <div class="box" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><img src="" alt=""><button class="x" type="button">Close</button><button class="p" type="button" aria-label="Previous photo">←</button><button class="n" type="button" aria-label="Next photo">→</button><div class="c" aria-live="polite"></div></div>{JS}'''
     write(f"/photos/{s}/index.html", pg)
 write("/404.html", head("Page not found | David Pearl","Page not found")+f'<div class="layout"><div class="side">{nav("")}</div><main id="main"><h1 style="font-size:31px">This page moved or doesn&#39;t exist</h1><p>Go to <a href="/">case studies</a> or <a href="/photos/">photos</a>.</p></main></div>')
