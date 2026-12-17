@@ -164,18 +164,15 @@ html{scroll-padding-top:72px}
 .place .serif.sub{font-size:31px;line-height:1.15}
 @media (max-width:1023px){.place .serif.sub{font-size:25px}}
 
-/* more work v2 */
-.more-g{font-family:var(--serif);font-weight:400;font-size:18px;color:var(--muted);margin:24px 0 4px}
-.more-g:first-of-type{margin-top:0}
-.more summary,.more summary{grid-template-columns:112px minmax(0,1fr) 24px;gap:20px;align-items:center;padding:18px 0}
-.more summary .stat{display:flex;flex-direction:column;gap:2px;white-space:normal}
-.more summary .stat em{font-family:var(--serif);font-style:normal;font-size:24px;line-height:1.1;color:var(--clay)}
-.more summary .stat small{font-size:12px;line-height:1.3;color:var(--muted)}
-.more summary .tt{display:flex;flex-direction:column;gap:4px;white-space:normal;color:inherit}
-.more summary .tt b{font-weight:500;color:var(--ink)}.more summary .tt span{white-space:normal;font-size:14px;color:var(--muted)}
-.more details .body{padding-left:132px}
-@media (max-width:1023px){.more summary{grid-template-columns:76px minmax(0,1fr) 24px;gap:14px}.more summary .stat em{font-size:19px}.more details .body{padding-left:0}.more summary .tt span{grid-row:auto;margin:0;font-size:13px}}
-@media (hover:hover){.more summary:hover .tt b{color:var(--clay)}}
-.more summary>span{grid-row:auto;grid-column:auto;margin-top:0}
-.more summary .tt span{margin-top:0}
+/* more work v3 */
+.more summary{grid-template-columns:200px minmax(0,1fr) 24px;gap:24px;align-items:center;padding:18px 0}
+.more summary>span{grid-row:auto;grid-column:auto;margin-top:0;white-space:normal}
+.more summary .who{display:flex;flex-direction:column;gap:2px}
+.more summary .who b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.15;color:var(--ink)}
+.more summary .who small{font-size:13px;color:var(--muted)}
+.more summary .tt{display:flex;flex-direction:column;gap:4px;color:inherit}
+.more summary .tt b{font-weight:500;color:var(--ink)}.more summary .tt span{white-space:normal;font-size:14px;color:var(--muted);margin:0}
 .more summary i{grid-column:3;grid-row:1}
+.more details .body{padding-left:224px}
+@media (hover:hover){.more summary:hover .tt b{color:var(--clay)}}
+@media (max-width:1023px){.more summary{grid-template-columns:minmax(0,1fr) 24px;gap:8px 16px}.more summary .who{grid-column:1;flex-direction:row;align-items:baseline;gap:8px}.more summary .who b{font-size:17px}.more summary .tt{grid-column:1}.more summary i{grid-column:2;grid-row:1/3}.more details .body{padding-left:0}}
