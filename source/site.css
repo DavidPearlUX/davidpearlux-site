@@ -187,3 +187,4 @@ html{scroll-padding-top:72px}
 @media (max-width:1023px){.more summary .who img.lg-hhs,.more summary .who img.lg-ewg{height:30px}.more summary .who img.lg-mitre,.more summary .who img.lg-nimblerx{height:18px}}
 .more details .shot{display:block;max-width:min(100%,560px);max-height:380px;width:auto;height:auto;border:1px solid var(--line);border-radius:6px;margin:4px 0 28px;background:#fff}
 .more details p.payoff{font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink);max-width:52ch;margin:4px 0 24px}
+.team{display:flex;flex-direction:column;gap:12px}.team p{margin:0;max-width:62ch;color:var(--soft)}
