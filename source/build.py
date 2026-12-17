@@ -106,7 +106,8 @@ MORE=[('CDC', '2023', 'Turned a child&#39;s COVID shot into a story they can dra
 ALT={c["card"]:c["h1"] for c in CASES}
 # HOME
 cards="".join(f'''<a class="card" href="/work/{c["slug"]}/"><div class="frame"><img src="/assets/img/{c["card"]}.webp" alt="" loading="lazy"{' style="width:80%"' if c.get("wide") else ""}></div><div class="body"><span class="t">{c["h1"]}</span><span class="small muted">{c["meta"]}</span><div class="tags">{"".join(f"<span>{t}</span>" for t in c["tags"])}</div></div></a>''' for c in CASES)
-more='<div class="more">'+"".join(f'<details><summary><span class="who"><b>{c}</b><small>{y}</small></span><span class="tt"><b>{h}</b><span>{pj}</span></span><i aria-hidden="true"></i></summary><div class="body">'+"".join(f"<p>{x}</p>" for x in ps)+'</div></details>' for c,y,h,pj,ps in MORE)+'</div>'
+LOGO={'CDC': 'cdc', 'HHS': 'hhs', 'MITRE': 'mitre', 'VA': 'va', 'Ad Hoc': 'adhoc', 'EWG': 'ewg', 'NimbleRx': 'nimblerx', 'University of Washington': 'uw'}
+more='<div class="more">'+"".join(f'<details><summary><span class="who"><img class="lg-{LOGO[c]}" src="/assets/img/logos/{LOGO[c]}.webp" alt="{c}" loading="lazy"><small>{y}</small></span><span class="tt"><b>{h}</b><span>{pj}</span></span><i aria-hidden="true"></i></summary><div class="body">'+"".join(f"<p>{x}</p>" for x in ps)+'</div></details>' for c,y,h,pj,ps in MORE)+'</div>'
 home=head("David Pearl, UX and Product Designer","Staff product designer. Nine years designing health services for the government, from usability studies to the flows that come out of them.")+f'''<div class="layout"><div class="side">{nav("Work")}
 <div class="name"><h1>David Pearl</h1><div>Staff Product Designer</div></div>
 <p class="lede">I&#39;ve spent nine years designing health services for the government. I plan and moderate the usability studies, then design the flows that come out of them.</p>
