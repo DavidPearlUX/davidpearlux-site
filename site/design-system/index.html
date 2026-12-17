@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design system | David Pearl</title><meta name="description" content="The design tokens and components behind davidpearlux.com."><meta property="og:title" content="Design system | David Pearl"><meta property="og:description" content="The design tokens and components behind davidpearlux.com.">
+<link rel="preload" href="/assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-08FCHLLYYN"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-08FCHLLYYN");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='mailto:']");if(a)gtag("event","email_click",{link_text:a.textContent.trim(),page_path:location.pathname,transport_type:"beacon"});});</script></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><div class="side case"><nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><span class="mark" aria-hidden="true"></span></a><a href="/">Work</a><a href="/photos/">Photos</a><a href="/resume.pdf">Resume</a></nav>
+<div class="name" style="margin-top:72px"><h1>Design system</h1><div class="role">davidpearlux.com</div></div>
+<div class="toc"><span class="eyebrow">On this page</span><a href="#principles">Principles</a><a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Spacing</a><a href="#shape">Shape</a><a href="#layout">Layout</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#access">Accessibility</a><a href="#rules">Rules</a></div></div>
+<main id="main" class="ds">
+<header class="col-24"><span class="meta">Version 1.0, December 2026. Source: source/site.css and source/build.py</span>
+<p class="lede">One warm paper surface, one serif for voice, one sans for facts, and one accent that only ever means &ldquo;you can act on this.&rdquo;</p>
+<p style="max-width:600px;color:var(--soft)">Every value on the site comes from a token on this page. Every preview below is the real component, rendered with the live stylesheet, so this page and the site can&rsquo;t drift apart. This page is not linked from the site and is hidden from search engines.</p></header>
+
+<section id="principles"><h2>Principles</h2>
+<table><tr><th>Principle</th><th>What it means in practice</th></tr>
+<tr><td>Quiet surface, loud evidence</td><td>The page stays calm so numbers, quotes and screens carry the weight. No gradients, no decorative illustration.</td></tr>
+<tr><td>Serif speaks, sans informs</td><td>Newsreader for the things David says: names, titles, ledes, payoffs. Inter for facts: body, metadata, labels.</td></tr>
+<tr><td>Clay means action</td><td>The accent appears only on things you can use: hover, focus, current page, the disclosure icon. Never on static text.</td></tr>
+<tr><td>Crop with intent</td><td>Every screenshot is cut for its slot and ends at a natural break. Frames keep their aspect ratio at every width.</td></tr>
+</table></section>
+
+<section id="color"><h2>Color</h2>
+<p style="max-width:600px;color:var(--soft)">Nine tokens. Use them by name. Adding a color needs a reason that none of these can serve.</p>
+<div class="swatches"><div class="swatch"><div class="chip" style="background:#F5F2EC"></div><div class="info"><b>--paper</b><span class="num">#F5F2EC</span><span class="muted">Page background</span><span class="muted num">1.0:1 on paper · 1.1:1 on white</span></div></div><div class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="info"><b>--surface</b><span class="num">#FFFFFF</span><span class="muted">Cards, swatches, screenshots on tint</span><span class="muted num">1.1:1 on paper · 1.0:1 on white</span></div></div><div class="swatch"><div class="chip" style="background:#ECE5DA"></div><div class="info"><b>--tint</b><span class="num">#ECE5DA</span><span class="muted">Every media frame and hero. The only tint</span><span class="muted num">1.1:1 on paper · 1.3:1 on white</span></div></div><div class="swatch"><div class="chip" style="background:#24211D"></div><div class="info"><b>--ink</b><span class="num">#24211D</span><span class="muted">Headings, primary text, strong rules</span><span class="muted num">14.3:1 on paper · 16.0:1 on white</span></div></div><div class="swatch"><div class="chip" style="background:#4A463F"></div><div class="info"><b>--soft</b><span class="num">#4A463F</span><span class="muted">Body copy in prose and decisions</span><span class="muted num">8.4:1 on paper · 9.4:1 on white</span></div></div><div class="swatch"><div class="chip" style="background:#6B655C"></div><div class="info"><b>--muted</b><span class="num">#6B655C</span><span class="muted">Metadata, secondary text, labels</span><span class="muted num">5.2:1 on paper · 5.8:1 on white</span></div></div><div class="swatch"><div class="chip" style="background:#D9D3C8"></div><div class="info"><b>--line</b><span class="num">#D9D3C8</span><span class="muted">Dividers and borders</span><span class="muted num">1.3:1 on paper · 1.5:1 on white</span></div></div><div class="swatch"><div class="chip" style="background:#948A7D"></div><div class="info"><b>--link-line</b><span class="num">#948A7D</span><span class="muted">Link underlines at rest</span><span class="muted num">3.0:1 on paper · 3.4:1 on white</span></div></div><div class="swatch"><div class="chip" style="background:#9A3B1C"></div><div class="info"><b>--clay</b><span class="num">#9A3B1C</span><span class="muted">Interaction only: hover, focus, current page, disclosure icon, the mark</span><span class="muted num">6.2:1 on paper · 7.0:1 on white</span></div></div></div>
+<h3>Contrast pairs</h3>
+<table><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>WCAG 2.2</th></tr><tr><td><code>--ink</code></td><td><code>--paper</code></td><td class="num">14.34:1</td><td>AA text</td></tr><tr><td><code>--soft</code></td><td><code>--paper</code></td><td class="num">8.39:1</td><td>AA text</td></tr><tr><td><code>--muted</code></td><td><code>--paper</code></td><td class="num">5.16:1</td><td>AA text</td></tr><tr><td><code>--muted</code></td><td><code>--tint</code></td><td class="num">4.61:1</td><td>AA text</td></tr><tr><td><code>--clay</code></td><td><code>--paper</code></td><td class="num">6.23:1</td><td>AA text</td></tr><tr><td><code>--clay</code></td><td><code>--tint</code></td><td class="num">5.57:1</td><td>AA text</td></tr><tr><td><code>--link-line</code></td><td><code>--paper</code></td><td class="num">3.04:1</td><td>Non-text, needs 3:1. Passes</td></tr><tr><td><code>--overlay-muted</code></td><td><code>--overlay</code></td><td class="num">10.47:1</td><td>AA text</td></tr></table>
+<p class="meta">Overlay for the photo viewer: <code>--overlay</code> rgba(20,18,16,.94), text <code>--overlay-text</code> #F5F2EC, caption <code>--overlay-muted</code> #C9C1B4.</p></section>
+
+<section id="type"><h2>Typography</h2>
+<p style="max-width:600px;color:var(--soft)">Two families, two weights each: Newsreader 400 and 500, Inter 400 and 500. Sizes follow a 1.25 ratio from 16: 13, 14, 16, 20, 25, 31, 40. Headings use <code>text-wrap: balance</code>; paragraphs use <code>pretty</code>. Figures are lining everywhere and tabular in stats and years.</p>
+<div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Display</b><br>Case study H1<br>Newsreader 400<br><span class="num">40 / 1.1</span> · tracking -0.015em<br>max width 18ch<br>Small screens: 31 / 1.15 below 1024</div><div><p style="font-family:var(--serif);font-size:40px;line-height:1.1;letter-spacing:-.015em;max-width:18ch">Nearly doubled scheduling completion</p></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Name</b><br>Home H1 and role<br>Newsreader 500 / 400<br><span class="num">31 / 1.2</span> · tracking -0.005em<br>max width none<br>Small screens: Role drops to 25</div><div><div class="name" style="margin:0"><div class="n">David Pearl</div><div class="role">Staff Product Designer</div></div></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">H2</b><br>Case study sections<br>Newsreader 500<br><span class="num">25 / 1.2</span> · tracking 0<br>max width 600px<br>Small screens: same</div><div><h2 style="font-size:25px;line-height:1.2">What I found</h2></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Card title</b><br>Case cards<br>Newsreader 400<br><span class="num">25 / 1.2</span> · tracking -0.005em<br>max width none<br>Small screens: 20 / 1.3 below 640</div><div><p style="font-family:var(--serif);font-size:25px;line-height:1.2;letter-spacing:-.005em">Replaced a printed card Veterans requested 180K times a year</p></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">H3</b><br>Decisions, footer prompt<br>Newsreader 500<br><span class="num">20 / 1.3</span> · tracking 0<br>max width 32ch<br>Small screens: same</div><div><h3 style="font-size:20px;line-height:1.3">Show real times first</h3></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Lede</b><br>Intro and case summary<br>Newsreader 400<br><span class="num">20 / 1.45</span> · tracking 0<br>max width 34em<br>Small screens: same</div><div><p class="lede">I plan and moderate the usability studies, then design the flows that come out of them.</p></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Section label</b><br>Home and photo sections<br>Inter 500, uppercase<br><span class="num">13 / 1.2</span> · tracking 0.06em<br>max width none<br>Small screens: same</div><div><p class="sec-h">Case studies</p></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Body</b><br>All running text<br>Inter 400<br><span class="num">16 / 1.6</span> · tracking 0<br>max width 600px<br>Small screens: same</div><div><p style="color:var(--soft);max-width:600px">None used the chatbot on their own. Only 2 even noticed it. What they did trust were facts they could check.</p></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Metadata</b><br>Card meta, context lines, stat captions, glance values<br>Inter 400<br><span class="num">14 / 1.5</span> · tracking 0<br>max width none<br>Small screens: same</div><div><p class="meta">VA Health scheduling, in beta</p></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Eyebrow</b><br>Decision numbers, years, captions, glance labels<br>Inter 400<br><span class="num">13 / 1.4</span> · tracking 0.01em<br>max width none<br>Small screens: same</div><div><p class="eyebrow">Decision 1</p></div></div><div class="type-row"><div class="meta"><b style="color:var(--ink);font-weight:500">Stat</b><br>Stat numbers<br>Newsreader 400, tabular figures<br><span class="num">39 / 1</span> · tracking -0.01em<br>max width none<br>Small screens: 31 below 1024</div><div><p style="font-family:var(--serif);font-size:39px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums">26% → 48%</p></div></div></div>
+<table><tr><th>Spacing rule</th><th>Value</th></tr>
+<tr><td>Between body paragraphs</td><td>16px</td></tr><tr><td>After a lede or summary</td><td>24px</td></tr>
+<tr><td>Above a case study H2</td><td>64px (section gap)</td></tr><tr><td>Below a case study H2</td><td>16px</td></tr>
+<tr><td>Body measure</td><td>600px, about 70 characters</td></tr></table></section>
+
+<section id="space"><h2>Spacing</h2>
+<p style="max-width:600px;color:var(--soft)">A 4px base. Nothing on the site sits between two steps.</p>
+<div class="spec"><div class="scale-row"><span><code>--s1</code> 4px</span><span style="width:12px"></span></div><div class="scale-row"><span><code>--s2</code> 8px</span><span style="width:24px"></span></div><div class="scale-row"><span><code>--s3</code> 12px</span><span style="width:36px"></span></div><div class="scale-row"><span><code>--s4</code> 16px</span><span style="width:48px"></span></div><div class="scale-row"><span><code>--s5</code> 24px</span><span style="width:72px"></span></div><div class="scale-row"><span><code>--s6</code> 32px</span><span style="width:96px"></span></div><div class="scale-row"><span><code>--s7</code> 48px</span><span style="width:144px"></span></div><div class="scale-row"><span><code>--s8</code> 64px</span><span style="width:192px"></span></div><div class="scale-row"><span><code>--s9</code> 96px</span><span style="width:288px"></span></div></div>
+<table><tr><th>Use</th><th>Token</th></tr>
+<tr><td>Inside a card, between frame and title</td><td><code>--s5</code> 24</td></tr><tr><td>Card padding</td><td><code>--s4</code> 16, <code>--s2</code> 8 below 640</td></tr>
+<tr><td>Frame padding</td><td><code>--s6</code> 32, <code>--s5</code> 24 below 640</td></tr><tr><td>Between home sections and case study sections</td><td><code>--s8</code> 64, <code>--s7</code> 48 below 1024</td></tr>
+<tr><td>Between places on Photos</td><td><code>--s7</code> 48 rows, <code>--s5</code> 24 columns</td></tr><tr><td>Page padding</td><td><code>--s7</code> 48, <code>--s5</code> 24 below 1024</td></tr></table></section>
+
+<section id="shape"><h2>Shape</h2>
+<div class="radius-demo"><div style="border-radius:8px"><code>--r-sm</code>&nbsp;8</div><div style="border-radius:12px;background:var(--surface);box-shadow:var(--frame-shadow)"><code>--r-device</code>&nbsp;12</div><div style="border-radius:16px;background:var(--surface)"><code>--r-lg</code>&nbsp;16</div><div style="border-radius:999px"><code>--r-pill</code></div></div>
+<table><tr><th>Token</th><th>Value</th><th>Use</th></tr>
+<tr><td><code>--r-sm</code></td><td>8px</td><td>Frames, heroes, photos, expanded screenshots, lightbox image</td></tr>
+<tr><td><code>--r-device</code></td><td>12px</td><td>Phone and page screenshots inside a frame</td></tr>
+<tr><td><code>--r-lg</code></td><td>16px</td><td>Case cards</td></tr>
+<tr><td><code>--r-pill</code></td><td>999px</td><td>Reserved. Nothing uses it today</td></tr>
+<tr><td><code>--border</code></td><td>1px solid --line</td><td>All dividers</td></tr>
+<tr><td><code>--border-strong</code></td><td>1px solid --ink</td><td>Stat tops and the next-case rule, where a line marks a conclusion</td></tr>
+<tr><td><code>--frame-shadow</code></td><td>0 0 0 1px rgba(36,33,29,.08)</td><td>The only shadow. A hairline that lifts screenshots off the tint</td></tr></table></section>
+
+<section id="layout"><h2>Layout</h2>
+<table><tr><th>Token or rule</th><th>Value</th></tr>
+<tr><td>Max page width</td><td><code>--w-max</code> 1440px</td></tr>
+<tr><td>Sidebar</td><td><code>--w-side</code> clamp(280px, 24vw, 384px), sticky from 1024 up</td></tr>
+<tr><td>Column gap</td><td><code>--gutter</code> clamp(48px, 5vw, 96px)</td></tr>
+<tr><td>Text measure</td><td><code>--w-text</code> 600px</td></tr>
+<tr><td>Card frame</td><td>aspect-ratio 4/3</td></tr><tr><td>Decision frame</td><td>aspect-ratio 5/4</td></tr><tr><td>Case hero</td><td>Height set by the screens, 48px padding (24px below 640). Shows every screen whole</td></tr>
+<tr><td>Place cover</td><td>4/3, 16/9 when featured</td></tr></table>
+<table><tr><th>Width</th><th>What changes</th></tr>
+<tr><td>1280 and up</td><td>Sidebar plus two-column case cards</td></tr>
+<tr><td>1024 to 1279</td><td>Sidebar stays. Cards go to one column with the image beside the text</td></tr>
+<tr><td>640 to 1023</td><td>Sidebar moves to the top, nav sticks. Cards keep image beside text</td></tr>
+<tr><td>Below 640</td><td>Cards stack. Hero shows two screens. Contact moves to the footer</td></tr></table></section>
+
+<section id="motion"><h2>Motion</h2>
+<table><tr><th>Token</th><th>Value</th><th>Use</th></tr>
+<tr><td><code>--fast</code></td><td>160ms</td><td>Link and title color</td></tr>
+<tr><td><code>--med</code></td><td>240ms</td><td>Disclosure open and close, page transitions, lightbox</td></tr>
+<tr><td><code>--slow</code></td><td>420ms</td><td>Card image lift (4px), image fade-in, logo color</td></tr>
+<tr><td><code>--ease</code></td><td>cubic-bezier(.2,.7,.2,1)</td><td>Everything</td></tr></table>
+<p class="meta">All motion sits inside <code>prefers-reduced-motion: no-preference</code>. With reduced motion, nothing moves and the photo stacks stay on their first image.</p></section>
+
+<section id="components" class="col-24"><h2>Components</h2>
+
+<h3>Navigation</h3><div class="spec on-paper"><nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><span class="mark" aria-hidden="true"></span></a><a href="/" aria-current="page">Work</a><a href="/photos/">Photos</a><a href="/resume.pdf">Resume</a></nav></div>
+<p class="meta">Mark, then Work, Photos, Resume. Current page gets a 2px clay underline. Sticky with a bottom rule below 1024.</p>
+
+<h3>Section label</h3><div class="spec on-paper"><p class="sec-h">Case studies</p></div>
+<p class="meta">Inter 500, 13px, uppercase, 0.06em, muted. Labels a group; it should read quieter than what it labels.</p>
+
+<h3>Case card</h3><div class="spec on-paper"><div style="max-width:452px"><a class="card" href="/work/provider-matching/"><div class="frame"><img src="/assets/img/cut/card-provider-matching.webp" alt="" width="494" height="735" loading="lazy"></div><div class="body"><h3>Nearly doubled scheduling completion for Veterans, from 26% to 48%</h3><span class="meta">VA Health scheduling, in beta</span></div></a></div></div>
+<p class="meta">Surface, 16px radius, 16px padding. Frame, then an H3 title and one metadata line. Hover lifts the image 4px and turns the title clay. Between 640 and 1279 the frame sits beside the text.</p>
+
+<h3>Stat row</h3><div class="spec on-paper"><div class="stats"><div><b>26% → 48%</b><span>Scheduling completion on the live best-match tool, in 5 months</span></div><div><b>1 tap</b><span>To reach review, instead of 3 on the VA.gov calendar</span></div><div><b>82</b><span>Typed messages tested for safety; each now gets a sensible answer</span></div></div></div>
+<p class="meta">Three across, one ink rule on top of each. The number is the claim; the caption says how it was counted.</p>
+
+<h3>Decision, with image</h3><div class="spec on-paper"><div class="dec"><div class="txt"><span class="eyebrow">Decision 1</span><h3>Show real times first</h3><p>None of the 14 Veterans used the chatbot on their own, and only 2 noticed it. So the first answer skips the chat and shows best-matched providers, each with their next 4 open times. One tap goes to review, and nothing is booked until Confirm.</p></div><div class="frame"><img src="/assets/img/cut/dec-provider-matching-1.webp" alt="Best-matched providers, each with their next 4 open times" width="494" height="735" loading="lazy"></div></div></div>
+<h3>Decision, text only</h3><div class="spec on-paper"><div class="dec dec--text"><div class="txt"><span class="eyebrow">Decision 5</span><h3>Build accessibility in</h3><p>Layouts hold at 320 px wide and 200% text. Focus stays where people expect it, each reply announces once, and buttons name their provider for screen readers. Automated axe scans ran at every step.</p></div></div></div>
+<p class="meta">Use the text-only variant whenever a decision has no screen that shows it. Never leave an empty column.</p>
+
+<h3>Disclosure row</h3><div class="spec on-paper"><div class="more"><details><summary><span class="who"><span class="logo"><img class="lg-va" src="/assets/img/logos/va.webp" alt="VA" width="262" height="160" loading="lazy"></span><small>2024</small></span><span class="tt"><b>School officials spend most of their day in one tool, and the page buried it</b><span>Resources for Schools, VA.gov</span></span><i class="plus" aria-hidden="true"></i></summary><div class="body"><p>Every school that accepts the GI Bill has a School Certifying Official, and they all work from the same VA page. Changing it meant getting all of them, and VA, to agree. I ran a focus group with about 14 officials, then tested a redesign with 6 more.</p><p class="payoff">So I recommended rebuilding the page around it. It launched as the team&#39;s biggest release so far.</p></div></details></div></div>
+<p class="meta">Logo in a fixed 32px box, year below it, title and project, clay plus. Rows are at least 88px tall. The same plus is used for the mobile At a glance panel.</p>
+
+<h3>Link list</h3><div class="spec on-paper"><p class="links"><a href="mailto:davidpearlux@gmail.com">Email</a><span aria-hidden="true">/</span><a href="https://www.linkedin.com/in/davidpearlux">LinkedIn</a><span aria-hidden="true">/</span><a href="/resume.pdf">Resume (PDF)</a></p></div>
+
+<h3>Next case link</h3><div class="spec on-paper"><a class="next" href="#components"><span class="meta">Next case study</span><span class="serif">Replaced a printed card Veterans requested 180K times a year</span></a></div>
+
+<h3>Footer</h3><div class="spec on-paper"><footer class="foot"><p class="serif">Get in touch</p><p class="links"><a href="mailto:davidpearlux@gmail.com">Email</a><span aria-hidden="true">/</span><a href="https://www.linkedin.com/in/davidpearlux">LinkedIn</a><span aria-hidden="true">/</span><a href="/resume.pdf">Resume (PDF)</a></p><p class="aside">Colorado designer with a camera, a pottery wheel, and a long list of places to go.</p><p class="meta">Denver, Colorado</p></footer></div>
+<p class="meta">On every page. The only contact on small screens, where the sidebar links are hidden.</p></section>
+
+<section id="access"><h2>Accessibility</h2>
+<table><tr><th>Rule</th><th>How the site meets it</th></tr>
+<tr><td>Text contrast, AA</td><td>Every text pair above passes 4.5:1. Muted text is never set below 14px on tint</td></tr>
+<tr><td>Focus</td><td>2px clay outline, 3px offset, on every focusable element</td></tr>
+<tr><td>Targets</td><td>24px minimum inline, 48px for nav, footer links, disclosure rows and photo viewer buttons</td></tr>
+<tr><td>Headings</td><td>One H1 per page. Card titles are H3 under a section H2</td></tr>
+<tr><td>Images</td><td>Photos and decision screenshots have alt text. Card and hero screenshots use empty alt, since the title beside them says the same thing. Every image has width and height</td></tr>
+<tr><td>Motion</td><td>Respects reduced motion everywhere</td></tr>
+<tr><td>Skip link</td><td>First focusable element on every page</td></tr></table></section>
+
+<section id="rules"><h2>Rules</h2>
+<table><tr><th>Do</th><th>Instead of</th></tr>
+<tr><td>Cut a new crop for each slot and add it to <code>source/make_crops.py</code></td><td>Reusing one tall screenshot everywhere</td></tr>
+<tr><td>Export screenshots at 2x the size they display</td><td>Letting the browser scale a small image up</td></tr>
+<tr><td>Use a token</td><td>Typing a hex value or a pixel value into a rule</td></tr>
+<tr><td>Add a component here before using it twice</td><td>One-off inline styles</td></tr>
+<tr><td>Keep clay for interaction</td><td>Using it to decorate headings or labels</td></tr></table></section>
+</main></div><script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll(".card img,.grid img,.dec img,.hero img").forEach(function(i){if(i.complete)return;i.classList.add("fade");i.addEventListener("load",function(){i.classList.add("in")},{once:true})})})();</script></body></html>
