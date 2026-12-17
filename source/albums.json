@@ -1,166 +1,203 @@
 [
- {
-  "slug": "mexico-city",
-  "name": "Mexico",
-  "country": "Mexico City",
-  "year": "2026",
-  "cover": "img-e2803",
-  "recs": [
-   {
-    "label": "Eat",
-    "items": [
-     "Gaba",
-     "Maizajo",
-     "Tacos Orinoco",
-     "Choza",
-     "La Once Mil",
-     "Good Morning CDMX food tour, with Devoured"
+  {
+    "slug": "mexico-city",
+    "name": "Mexico",
+    "country": "Mexico City",
+    "year": "2026",
+    "cover": "img-e2803",
+    "recs": [
+      {
+        "label": "Eat",
+        "items": [
+          "Gaba",
+          "Maizajo",
+          "Tacos Orinoco",
+          "Choza",
+          "La Once Mil",
+          "Good Morning CDMX food tour, with Devoured"
+        ]
+      },
+      {
+        "label": "Drink",
+        "items": [
+          "El Minutito Café",
+          "Tostador 1",
+          "Owl Bar",
+          "Cucurucho"
+        ]
+      },
+      {
+        "label": "Do",
+        "items": [
+          "Frida Kahlo's house",
+          "Lucha libre show",
+          "Anthropology Museum",
+          "Utilitario Mexicano",
+          "San Germán Cerámica",
+          "A Mesa Puesta"
+        ]
+      }
+    ],
+    "mapArea": "Mexico City"
+  },
+  {
+    "slug": "madrid-and-barcelona",
+    "name": "Spain",
+    "country": "Madrid and Barcelona",
+    "year": "2026",
+    "cover": "img-7101",
+    "recs": [
+      {
+        "label": "Eat",
+        "items": [
+          "Bar Pimentel",
+          "Chocolatería San Ginés",
+          "The Paella Club",
+          "Lamiak Cava Baja",
+          "Lluritu",
+          "Revuelto",
+          "Sala Cero"
+        ]
+      },
+      {
+        "label": "Drink",
+        "items": [
+          "La Santoría Cocktail Bar",
+          "Petit Nomad",
+          "Pan y Pepinillos Café"
+        ]
+      },
+      {
+        "label": "Do",
+        "items": [
+          "Park Güell",
+          "Museo del Prado",
+          "Scalpers",
+          "El Corte Inglés",
+          "Zara Origins",
+          "Hotel Pulitzer"
+        ]
+      }
+    ],
+    "mapArea": "Spain"
+  },
+  {
+    "slug": "tokyo",
+    "name": "Japan",
+    "country": "Tokyo",
+    "year": "2026",
+    "cover": "dsc08660-graded",
+    "mapArea": "Tokyo",
+    "recs": [
+      {
+        "label": "Eat",
+        "items": [
+          "Maguro Mart",
+          "Oku Shinbashiten",
+          "Warayaki Funsista",
+          "A Happy Pancake",
+          "IPPUDO",
+          "Amam Dacotan",
+          "FamilyMart"
+        ]
+      },
+      {
+        "label": "Drink",
+        "items": [
+          "Koffee Mameya",
+          "Fuglen",
+          "Analog record bar|Analog Tokyo record bar"
+        ]
+      },
+      {
+        "label": "Do",
+        "items": [
+          "Yoyogi Park",
+          "Levi's Omotesando",
+          "The North Face Purple Label",
+          "Beams",
+          "Tocorodocoro",
+          "Loft",
+          "@cosme Tokyo",
+          "JINS",
+          "Itoya",
+          "Fire Kids Watch"
+        ]
+      }
     ]
-   },
-   {
-    "label": "Drink",
-    "items": [
-     "El Minutito Café",
-     "Tostador 1",
-     "Owl Bar",
-     "Cucurucho"
-    ]
-   },
-   {
-    "label": "Do",
-    "items": [
-     "Frida Kahlo's house",
-     "Lucha libre show",
-     "Anthropology Museum",
-     "Utilitario Mexicano",
-     "San Germán Cerámica",
-     "A Mesa Puesta"
-    ]
-   }
-  ],
-  "mapArea": "Mexico City"
- },
- {
-  "slug": "madrid-and-barcelona",
-  "name": "Spain",
-  "country": "Madrid and Barcelona",
-  "year": "2026",
-  "cover": "img-7101",
-  "recs": [
-   {
-    "label": "Eat",
-    "items": [
-     "Bar Pimentel",
-     "Chocolatería San Ginés",
-     "The Paella Club",
-     "Lamiak Cava Baja",
-     "Lluritu",
-     "Revuelto",
-     "Sala Cero"
-    ]
-   },
-   {
-    "label": "Drink",
-    "items": [
-     "La Santoría Cocktail Bar",
-     "Petit Nomad",
-     "Pan y Pepinillos Café"
-    ]
-   },
-   {
-    "label": "Do",
-    "items": [
-     "Park Güell",
-     "Museo del Prado",
-     "Scalpers",
-     "El Corte Inglés",
-     "Zara Origins",
-     "Hotel Pulitzer"
-    ]
-   }
-  ],
-  "mapArea": "Spain"
- },
- {
-  "slug": "tokyo",
-  "name": "Japan",
-  "country": "Tokyo",
-  "year": "2026",
-  "cover": "dsc08660-graded",
-  "mapArea": "Tokyo"
- },
- {
-  "slug": "prague",
-  "name": "Czech Republic",
-  "country": "Prague",
-  "year": "2025",
-  "cover": "img-1349",
-  "recs": [
-   {
-    "label": "Eat",
-    "items": [
-     "Kantýna",
-     "The Eatery",
-     "Pork's"
-    ]
-   },
-   {
-    "label": "Drink",
-    "items": [
-     "Café Rudolf",
-     "Hemingway Bar"
-    ]
-   },
-   {
-    "label": "Do",
-    "items": [
-     "Prague Castle",
-     "National Gallery",
-     "Situs Furniture",
-     "Golden Angel Suites"
-    ]
-   }
-  ],
-  "mapArea": "Prague"
- },
- {
-  "slug": "marrakesh",
-  "name": "Morocco",
-  "country": "Marrakesh, Tangier, and Chefchaouen",
-  "year": "2024",
-  "cover": "img-0446",
-  "recs": [
-   {
-    "label": "Eat",
-    "items": [
-     "Café Clock",
-     "Fried seafood, stall 14|Jemaa el-Fnaa, Marrakesh",
-     "Snails, stall 3|Jemaa el-Fnaa, Marrakesh",
-     "L'mida",
-     "Sabich",
-     "Restaurant Omega 3|Restaurant Omega 3, Tangier"
-    ]
-   },
-   {
-    "label": "Drink",
-    "items": [
-     "Café des Épices",
-     "Bacha Coffee"
-    ]
-   },
-   {
-    "label": "Do",
-    "items": [
-     "Jardin Majorelle",
-     "YSL Museum|Musée Yves Saint Laurent, Marrakesh",
-     "Bahia Palace",
-     "Mustapha Blaoui",
-     "Leather Cherif",
-     "Riad Merriem",
-     "Dar Tanja|Dar Tanja, Tangier"
-    ]
-   }
-  ],
-  "mapArea": "Marrakesh"
- }
+  },
+  {
+    "slug": "prague",
+    "name": "Czech Republic",
+    "country": "Prague",
+    "year": "2025",
+    "cover": "img-1349",
+    "recs": [
+      {
+        "label": "Eat",
+        "items": [
+          "Kantýna",
+          "The Eatery",
+          "Pork's"
+        ]
+      },
+      {
+        "label": "Drink",
+        "items": [
+          "Café Rudolf",
+          "Hemingway Bar"
+        ]
+      },
+      {
+        "label": "Do",
+        "items": [
+          "Prague Castle",
+          "National Gallery",
+          "Situs Furniture",
+          "Golden Angel Suites"
+        ]
+      }
+    ],
+    "mapArea": "Prague"
+  },
+  {
+    "slug": "marrakesh",
+    "name": "Morocco",
+    "country": "Marrakesh, Tangier, and Chefchaouen",
+    "year": "2024",
+    "cover": "img-0446",
+    "recs": [
+      {
+        "label": "Eat",
+        "items": [
+          "Café Clock",
+          "Fried seafood, stall 14|Jemaa el-Fnaa, Marrakesh",
+          "Snails, stall 3|Jemaa el-Fnaa, Marrakesh",
+          "L'mida",
+          "Sabich",
+          "Restaurant Omega 3|Restaurant Omega 3, Tangier"
+        ]
+      },
+      {
+        "label": "Drink",
+        "items": [
+          "Café des Épices",
+          "Bacha Coffee"
+        ]
+      },
+      {
+        "label": "Do",
+        "items": [
+          "Jardin Majorelle",
+          "YSL Museum|Musée Yves Saint Laurent, Marrakesh",
+          "Bahia Palace",
+          "Mustapha Blaoui",
+          "Leather Cherif",
+          "Riad Merriem",
+          "Dar Tanja|Dar Tanja, Tangier"
+        ]
+      }
+    ],
+    "mapArea": "Marrakesh"
+  }
 ]
