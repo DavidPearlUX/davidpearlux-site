@@ -82,6 +82,14 @@
   "mapArea": "Spain"
  },
  {
+  "slug": "tokyo",
+  "name": "Japan",
+  "country": "Tokyo",
+  "year": "2026",
+  "cover": "dsc08660-graded",
+  "mapArea": "Tokyo"
+ },
+ {
   "slug": "prague",
   "name": "Czech Republic",
   "country": "Prague",
