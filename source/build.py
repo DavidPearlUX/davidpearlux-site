@@ -14,6 +14,7 @@ shutil.copy(SRCDIR+"/site.css", OUT+"/assets/site.css")
 shutil.copytree(SRCDIR+"/static/fonts", OUT+"/assets/fonts")
 shutil.copytree(SRCDIR+"/static/img", OUT+"/assets/img")
 shutil.copy(SRCDIR+"/static/resume.pdf", OUT+"/resume.pdf")
+shutil.copy(SRCDIR+"/static/_redirects", OUT+"/_redirects")
 
 FADE='<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll(".card img,.grid img,.dec img,.hero img").forEach(function(i){if(i.complete)return;i.classList.add("fade");i.addEventListener("load",function(){i.classList.add("in")},{once:true})})})();</script>'
 EMAIL="davidpearlux@gmail.com"; LI="https://www.linkedin.com/in/davidpearlux"
