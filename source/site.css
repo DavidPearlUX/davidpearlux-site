@@ -108,7 +108,11 @@ main{min-width:0;display:flex;flex-direction:column;gap:var(--s8)}
 .hero.pair>figure{margin:0;flex:1 1 0;display:flex;flex-direction:column;gap:var(--s3)}
 .hero.pair img{width:100%;border-radius:var(--r-sm)}
 .hero.pair figcaption{max-width:36ch}
-@media (max-width:639px){.hero.pair{flex-direction:column;gap:var(--s5)}.hero.pair img:nth-child(n+3){display:block}.hero.pair img{width:100%}}
+/* phone screens of different heights: show both whole at one height */
+.hero.pair.fit>figure{align-items:center}
+.hero.pair.fit img{width:auto;max-width:100%;height:clamp(320px,38vw,520px);border-radius:0;box-shadow:var(--frame-shadow)}
+.hero.pair.fit figcaption{align-self:stretch}
+@media (max-width:639px){.hero.pair.fit img{height:auto;width:70%}.hero.pair{flex-direction:column;gap:var(--s5)}.hero.pair img:nth-child(n+3){display:block}.hero.pair img{width:100%}}
 .hero.wide{padding:var(--s5);flex-direction:column;align-items:stretch;gap:var(--s3)}
 .hero.wide figcaption{align-self:flex-end}
 .hero.wide img{max-width:100%;border-radius:var(--r-sm)}

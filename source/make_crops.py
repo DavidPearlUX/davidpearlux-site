@@ -22,6 +22,10 @@ CROPS = {
     "dec-onboarding-1": ("onboarding-1", 135, 790),
     "dec-onboarding-2": ("onboarding-2", 228, 898),               # breadcrumb through the page intro
     "dec-onboarding-3": ("onboarding-3", 159, 795),               # heading through eligibility
+    # Provider matching, shipped screens: content only, cut just above the chat bar
+    "dec-pm-closest": ("pm-closest", 0, 925),
+    "dec-pm-dates": ("pm-dates", 0, 925),
+    "dec-pm-why": ("pm-why", 0, 925),
     # UW: the new home page on a phone, through the first school difference
     "dec-uw-1": ("uw-mobile", 0, 745),
 }
