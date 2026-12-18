@@ -38,6 +38,14 @@ def wallet_bottom(im):
         if b > 70 and r < 60 and g < 70: last = y
     return last
 
+# boxes cut on both axes: name -> (source, left, top, right, bottom)
+BOXES = {
+    "dec-status-card-3w": ("status-card-web", 390, 130, 1508, 735),   # VA.gov page heading, intro and the card
+}
+for name, (src, l, t, r, b) in BOXES.items():
+    Image.open(f"{IMG}/{src}.webp").crop((l, t, r, b)).save(f"{OUT}/{name}.webp", quality=88, method=6)
+    print(name, r - l, b - t)
+
 for name, (src, top, bottom) in CROPS.items():
     im = Image.open(f"{IMG}/{src}.webp")
     if src == "status-card-3":

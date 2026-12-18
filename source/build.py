@@ -79,13 +79,13 @@ CASES=[
   secs=[('Where it started', ['Veterans requested 180K printed status cards a year. What arrived was a plain printout with no official look, and Veterans felt stressed using it.', 'Businesses check the card to give Veteran discounts. A digital version had to hold up at a checkout counter.']), ('What I found', ['I started with the rules: the legal requirements, 100+ business discount policies, and how retailers and ID.me verify Veterans. Then I tested with 9 Veterans.', 'The plan was an app-only card. Research showed Veterans needed it outside the app too.']), ('What it changed', ['The card launched in the VA app, on VA.gov, and in Apple and Google Wallet. It was the first product VA.gov&#39;s mobile and web teams ever launched together.', '20,000 Veterans added it in the first month. By Veterans Day, more than 100K had it.'])],
   decs=[("Design for the checkout counter","I grounded the card in 100+ business discount policies and how retailers verify Veterans. The old printout, shown here, had no official look.","cut/dec-status-card-1","Before: the old printable card, a plain box with no official look"),
    ("Follow each wallet&#39;s rules","Businesses check the card to give Veteran discounts, so the wallet versions show the VA seal, service period, and disability rating, laid out to Apple and Google Wallet guidelines.","cut/dec-status-card-2","The card in the add-to-wallet view"),
-   ("One card, three places","When research showed Veterans needed the card outside the app, we brought it to the web instead of keeping it app-only.","cut/dec-status-card-3","The digital Veteran Status Card on VA.gov")],
+   ("One card, three places","When research showed Veterans needed the card outside the app, we brought it to the web instead of keeping it app-only.","cut/dec-status-card-3w","The digital Veteran Status Card on VA.gov")],
   next=["Measure the card in real use. Track how often Veterans add it to Wallet and keep it there. Run a short intercept survey with Veterans after they use it, and ask a few retail partners whether staff accept it without a second check. Test it with screen reader and low-vision users at a real counter, where lighting and time pressure change what works."]),
  dict(slug="onboarding", card="cut/card-onboarding", meta="VA.gov onboarding, launched 2026",
   ctx="VA.gov onboarding, through Ad Hoc. Live since August 2026",
   h1="Designed a path to a first benefit application with 75% fewer steps",
   summary="New Veterans signed in to VA.gov and got no guidance on what to do next. I took over two years of stalled work, tested two directions with 16 Veterans, and launched the one they chose.",
-  hero=["onboarding-flow"], hero_wide=True, hero_alt="Flow for a new VA.gov user: sign in, the onboarding modal, then one path for each benefit", hero_link=True,
+  hero=["onboarding-before","onboarding-after"], hero_pair=["Before: a new Veteran lands on My VA with no guidance on what to do next","After: the welcome modal points to the benefits most people start with"],
   stats=[("75%","Fewer steps to a first benefit application, counted in the design"),("14 of 16","Veterans chose the application-focused version"),("7 of 8","Found eligibility within 15 seconds after I switched the linked pages")],
   glance=[("Role","Lead designer and the only researcher, from February 2024"),("Team","Sign-in, content, and information architecture teams"),("Research","16 Veterans, 8 on phones. I wrote the plan and guide and moderated every session"),("Status","Live since August 2026")],
   secs=[('Where it started', ['A Veteran signing in to VA.gov for the first time got no guidance at all. Many found the site overwhelming.', 'The fix had been stuck for two years when I took it on. I set up a research process so decisions could rest on what Veterans did, then took the design through three Design Intent reviews and several rebuilds, and got sign-off across VA&#39;s review layers.']), ('What I found', ['I tested two welcome screens with 16 Veterans. One offered benefits to apply for. The other offered tools like My VA.', '14 of 16 chose benefits, even the ones who said they were just browsing. 8 of 16 weren&#39;t sure what My VA was.', 'Halfway through, a second problem surfaced. The pages behind the welcome screen buried eligibility, and 6 of the first 8 couldn&#39;t find it quickly. I switched to simpler pages mid-study. In the last 8 sessions, 7 found it within 15 seconds.']), ('What it changed', ['The welcome screen now asks one question: &quot;What would you like to do first?&quot; It shows once, with a way back and no product tour. It launched in August 2026.', 'Counted step by step, the path to a first benefit application is 75% shorter. Live data on application starts comes next.'])],
@@ -140,6 +140,9 @@ for i,c in enumerate(CASES):
     single=len(c["hero"])==1
     cls="hero"+(" single" if single else "")+(" wide" if c.get("hero_wide") else "")+(" flat" if c.get("hero_flat") else "")
     pics="".join(img(h,c.get("hero_alt",""),lazy=False) for h in c["hero"])
+    if c.get("hero_pair"):
+        cls+=" pair"
+        pics="".join(f'<figure>{img(h,cap,lazy=False)}<figcaption class="meta">{cap}</figcaption></figure>' for h,cap in zip(c["hero"],c["hero_pair"]))
     hero=f'<figure class="{cls}" style="--n:{len(c["hero"])}">'+(f'<a href="/assets/img/{c["hero"][0]}.webp" target="_blank" rel="noopener">{pics}</a><figcaption class="meta"><a href="/assets/img/{c["hero"][0]}.webp" target="_blank" rel="noopener">Open the flow full size</a></figcaption>' if c.get("hero_link") else pics)+'</figure>'
     st='<div class="stats">'+"".join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in c["stats"])+'</div>'
     secs="".join(f'<section class="prose" id="{ids[k]}"><h2>{h}</h2>'+"".join(f"<p>{p}</p>" for p in ps)+'</section>' for k,(h,ps) in enumerate(c["secs"]))
@@ -147,7 +150,7 @@ for i,c in enumerate(CASES):
         t=f'<div class="txt"><span class="eyebrow">Decision {n+1}</span><h3>{a}</h3><p>{b}</p></div>'
         if not im: return f'<div class="dec dec--text">{t}</div>'
         wide=' class="wide"' if im.startswith("uw_") else ''
-        return f'<div class="dec">{t}<div class="frame">{img(im,alt,"wide" if im.startswith("uw_") else "")}</div></div>'
+        return f'<div class="dec">{t}<div class="frame">{img(im,alt,"wide" if im.startswith("uw_") or im.endswith("3w") else "")}</div></div>'
     decs="".join(dec(n,*d) for n,d in enumerate(c["decs"]))
     nxt="".join(f"<p>{p}</p>" for p in c["next"])
     page=head(c["h1"].replace("&#39;","'")+" | David Pearl", c["summary"])+f'''<div class="layout"><div class="side case">{nav("Work")}
