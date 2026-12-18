@@ -26,6 +26,7 @@ CROPS = {
     "dec-pm-closest": ("pm-closest", 0, 925),
     "dec-pm-dates": ("pm-dates", 0, 925),
     "dec-pm-why": ("pm-why", 0, 925),
+    "dec-pm-safety": ("pm-safety", 24, 925),
     # UW: the new home page on a phone, through the first school difference
     "dec-uw-1": ("uw-mobile", 0, 745),
 }

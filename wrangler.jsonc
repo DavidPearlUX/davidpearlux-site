@@ -4,5 +4,8 @@
   "assets": {
     "directory": "./site",
     "not_found_handling": "404-page"
-  }
+  },
+  // Branch builds run `npx wrangler preview` (Settings > Builds > Previews Base).
+  // That command needs this block, even empty.
+  "previews": {}
 }
