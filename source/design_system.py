@@ -101,7 +101,7 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td>Quiet surface, loud evidence</td><td>The page stays calm so numbers, quotes and screens carry the weight. No gradients, no decorative illustration.</td></tr>
 <tr><td>Serif speaks, sans informs</td><td>Newsreader for the things David says: names, titles, ledes, payoffs. Inter for facts: body, metadata, labels.</td></tr>
 <tr><td>Clay means action</td><td>The accent appears only on things you can use: hover, focus, current page, the disclosure icon. Never on static text.</td></tr>
-<tr><td>Crop with intent</td><td>Every screenshot is cut for its slot and ends at a natural break. Frames keep their aspect ratio at every width.</td></tr>
+<tr><td>Crop with intent</td><td>Every screenshot is cut for its slot and ends at a natural break, or runs off a frame edge on purpose. Frames keep their aspect ratio at every width. Screenshots keep their own corners; nothing adds rounding to them.</td></tr>
 </table></section>
 
 <section id="color"><h2>Color</h2>
@@ -109,6 +109,7 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <div class="swatches">{sw}</div>
 <h3>Contrast pairs</h3>
 <table><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>WCAG 2.2</th></tr>{ctab}</table>
+<h3>Case study colors</h3><p style="max-width:600px;color:var(--soft)">Used only behind the home page thumbnails, one per study. Each is dark or warm enough that a white screen or the navy card stands out on it.</p><div class="swatches"><div class="swatch"><div class="chip" style="background:#2F5D50"></div><div class="info"><b>Provider matching</b><span class="num">#2F5D50</span></div></div><div class="swatch"><div class="chip" style="background:#E3B448"></div><div class="info"><b>Veteran Status Card</b><span class="num">#E3B448</span></div></div><div class="swatch"><div class="chip" style="background:#2B5C8A"></div><div class="info"><b>VA.gov onboarding</b><span class="num">#2B5C8A</span></div></div><div class="swatch"><div class="chip" style="background:#E58A62"></div><div class="info"><b>UW Childcare Finder</b><span class="num">#E58A62</span></div></div></div>
 <p class="meta">Overlay for the photo viewer: <code>--overlay</code> rgba(20,18,16,.94), text <code>--overlay-text</code> #F5F2EC, caption <code>--overlay-muted</code> #C9C1B4.</p></section>
 
 <section id="type"><h2>Typography</h2>
@@ -136,7 +137,8 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td><code>--r-pill</code></td><td>999px</td><td>Reserved. Nothing uses it today</td></tr>
 <tr><td><code>--border</code></td><td>1px solid --line</td><td>All dividers</td></tr>
 <tr><td><code>--border-strong</code></td><td>1px solid --ink</td><td>Stat tops and the next-case rule, where a line marks a conclusion</td></tr>
-<tr><td><code>--frame-shadow</code></td><td>0 0 0 1px rgba(36,33,29,.08)</td><td>The only shadow. A hairline that lifts screenshots off the tint</td></tr></table></section>
+<tr><td><code>--frame-shadow</code></td><td>0 0 0 1px rgba(36,33,29,.08)</td><td>A hairline that lifts screenshots off the tint</td></tr>
+<tr><td><code>--lift</code></td><td>0 24px 48px rgba(20,18,16,.28)</td><td>Home thumbnails only, where the artifact sits on a bold color</td></tr></table></section>
 
 <section id="layout"><h2>Layout</h2>
 <table><tr><th>Token or rule</th><th>Value</th></tr>
@@ -144,7 +146,7 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td>Sidebar</td><td><code>--w-side</code> clamp(280px, 24vw, 384px), sticky from 1024 up</td></tr>
 <tr><td>Column gap</td><td><code>--gutter</code> clamp(48px, 5vw, 96px)</td></tr>
 <tr><td>Text measure</td><td><code>--w-text</code> 600px</td></tr>
-<tr><td>Card frame</td><td>aspect-ratio 5/4. Every card image is a phone screen cut to 4:5 in source/make_crops.py, so all four sit at the same size</td></tr><tr><td>Decision frame</td><td>aspect-ratio 5/4</td></tr><tr><td>Case hero</td><td>Height set by the screens, 48px padding (24px below 640). Shows every screen whole</td></tr>
+<tr><td>Case thumbnail</td><td>aspect-ratio 4/3, one bold color per study, the artifact large with no added rounding. Screens run off the bottom edge; a physical object such as the Status Card sits centered at a slight angle</td></tr><tr><td>Decision frame</td><td>aspect-ratio 5/4</td></tr><tr><td>Case hero</td><td>Height set by the screens, 48px padding (24px below 640). Shows every screen whole</td></tr>
 <tr><td>Place cover</td><td>4/3, 16/9 when featured</td></tr></table>
 <table><tr><th>Width</th><th>What changes</th></tr>
 <tr><td>1280 and up</td><td>Sidebar plus two-column case cards</td></tr>
@@ -169,7 +171,7 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <p class="meta">Inter 500, 13px, uppercase, 0.06em, muted. Labels a group; it should read quieter than what it labels.</p>
 
 <h3>Case card</h3><div class="spec on-paper"><div style="max-width:452px">{card(c0)}</div></div>
-<p class="meta">Surface, 16px radius, 16px padding. Frame, then an H3 title and one metadata line. Hover lifts the image 4px and turns the title clay. Between 640 and 1279 the frame sits beside the text.</p>
+<p class="meta">Surface, 16px radius, 16px padding. Thumbnail in the study&rsquo;s color, then an H3 title and one metadata line. Hover lifts the artifact 6px and turns the title clay. Between 640 and 1279 the thumbnail sits beside the text.</p>
 
 <h3>Stat row</h3><div class="spec on-paper">{stats}</div>
 <p class="meta">Three across, one ink rule on top of each. The number is the claim; the caption says how it was counted.</p>
