@@ -1,31 +1,32 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>David Pearl, Staff Product Designer</title>
 <style>
+/*TOKENS*/
 @font-face{font-family:Newsreader;src:url(../static/fonts/newsreader-400.woff2);font-weight:400}
 @font-face{font-family:Newsreader;src:url(../static/fonts/newsreader-500.woff2);font-weight:500}
 @font-face{font-family:Inter;src:url(../static/fonts/inter-400.woff2);font-weight:400}
 @font-face{font-family:Inter;src:url(../static/fonts/inter-500.woff2);font-weight:500}
 @page{size:letter;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:612pt;padding:30pt 50pt 0;font:400 9.5pt/13pt Inter,sans-serif;color:#24211D}
-h1{font:500 26pt/30pt Newsreader,serif;letter-spacing:-.01em}
-.sub{font:400 12.5pt/15pt Newsreader,serif;color:#6B655C;margin-top:4pt}
-.contact{font-size:8.8pt;line-height:11pt;color:#4A463F;margin-top:8pt;padding-bottom:9pt;border-bottom:.75pt solid #9A3B1C}
-.summary{margin-top:12pt}
-h2{font:500 13.5pt/16pt Newsreader,serif;margin:10pt 0 4pt}
-.job{margin-top:6pt}
-.head{display:flex;justify-content:space-between;align-items:baseline;font-size:10pt;line-height:13pt}
-.date{font-size:8.8pt;color:#6B655C}
-.role{font-size:9pt;line-height:12pt;color:#6B655C}
-ul{list-style:none;margin-top:3pt}
-li{position:relative;padding-left:12pt;margin-bottom:2pt}
-li::before{content:"";position:absolute;left:-1.25pt;top:4.5pt;width:3pt;height:3pt;background:#9A3B1C}
-.role b{font-weight:400;color:#24211D;font-size:9.5pt}
+body{width:816px;padding:var(--s6) var(--s8) 0;font:400 var(--fs-13)/1.35 var(--sans);color:var(--ink);font-variant-numeric:lining-nums}
+h1{font:500 var(--fs-31)/1.15 var(--serif);letter-spacing:-.005em}
+.sub{font:400 var(--fs-16)/1.3 var(--serif);color:var(--muted);margin-top:var(--s1)}
+.contact{font-size:var(--fs-13);color:var(--soft);margin-top:var(--s2);padding-bottom:var(--s3);border-bottom:var(--border-strong)}
+.summary{margin-top:var(--s3)}
+h2{font:500 var(--fs-20)/1.2 var(--serif);margin:var(--s3) 0 0}
+.job{margin-top:var(--s2)}
+.head{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-14);line-height:1.4}
 .head span:first-child{font-weight:500}
-table{border-collapse:collapse;margin-top:2pt}
-td{vertical-align:top;padding:0 0 4pt}
-td:first-child{width:99pt;font-weight:500}
-.edu{display:flex;justify-content:space-between;align-items:baseline;margin-top:3pt}
+.date{font-size:var(--fs-13);color:var(--muted);font-variant-numeric:tabular-nums}
+.role{font-size:var(--fs-13);color:var(--muted);text-wrap:pretty}
+.role b{font-weight:400;color:var(--ink)}
+ul{list-style:none;margin-top:var(--s1)}
+li{position:relative;padding-left:var(--s4);margin-bottom:var(--s1)}
+li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--muted)}
+table{border-collapse:collapse;margin-top:var(--s1)}
+td{vertical-align:top;padding:0 0 var(--s1)}
+td:first-child{width:128px;font-weight:500}
+.edu{display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--s1)}
 a{color:inherit;text-decoration:none}
 </style></head><body>
 <h1>David Pearl</h1>
@@ -53,8 +54,6 @@ a{color:inherit;text-decoration:none}
 </ul></div>
 <div class="job"><div class="head"><span>Environmental Working Group</span><span class="date">May 2021 to October 2022</span></div>
 <p class="role">UX Consultant (contract, alongside CommunicateHealth). <b>Redesigned internal review tools for scientists, cutting document review time by 80%.</b></p></div>
-<div class="job"><div class="head"><span>CB Strategy Lab</span><span class="date">2023 to 2024</span></div>
-<p class="role">Design Consultant (contract). <b>Designed brand identity and presentation templates for a research consulting firm.</b></p></div>
 
 <h2>Skills</h2>
 <table>
