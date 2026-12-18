@@ -25,6 +25,9 @@ CROPS = {
     "dec-onboarding-1": ("onboarding-1", 135, 790),
     "dec-onboarding-2": ("onboarding-2", 228, 898),               # breadcrumb through the page intro
     "dec-onboarding-3": ("onboarding-3", 159, 795),               # heading through eligibility
+    # UW: the new home page on a phone, through the first school difference
+    "card-uw": ("uw-mobile", 0, 745),
+    "dec-uw-1": ("uw-mobile", 0, 745),
 }
 
 def wallet_bottom(im):
