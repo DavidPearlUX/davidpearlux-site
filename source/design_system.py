@@ -144,7 +144,7 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td>Sidebar</td><td><code>--w-side</code> clamp(280px, 24vw, 384px), sticky from 1024 up</td></tr>
 <tr><td>Column gap</td><td><code>--gutter</code> clamp(48px, 5vw, 96px)</td></tr>
 <tr><td>Text measure</td><td><code>--w-text</code> 600px</td></tr>
-<tr><td>Card frame</td><td>aspect-ratio 4/3</td></tr><tr><td>Decision frame</td><td>aspect-ratio 5/4</td></tr><tr><td>Case hero</td><td>Height set by the screens, 48px padding (24px below 640). Shows every screen whole</td></tr>
+<tr><td>Card frame</td><td>aspect-ratio 5/4. Every card image is a phone screen cut to 4:5 in source/make_crops.py, so all four sit at the same size</td></tr><tr><td>Decision frame</td><td>aspect-ratio 5/4</td></tr><tr><td>Case hero</td><td>Height set by the screens, 48px padding (24px below 640). Shows every screen whole</td></tr>
 <tr><td>Place cover</td><td>4/3, 16/9 when featured</td></tr></table>
 <table><tr><th>Width</th><th>What changes</th></tr>
 <tr><td>1280 and up</td><td>Sidebar plus two-column case cards</td></tr>

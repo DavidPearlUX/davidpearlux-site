@@ -11,9 +11,6 @@ os.makedirs(OUT, exist_ok=True)
 # name: (source, top, bottom) in source pixels, full width kept
 CROPS = {
     # home cards
-    "card-provider-matching": ("provider-matching-1", 0, 735),    # prompt through the first provider's times
-    "card-status-card": ("status-card-3", 0, 790),                # wallet card on its own
-    "card-onboarding": ("onboarding-1", 135, 790),                # welcome modal through the benefit choices
     # decisions
     "dec-provider-matching-1": ("provider-matching-1", 0, 735),
     "dec-provider-matching-2": ("provider-matching-2", 0, 600),   # date list through the afternoon times
@@ -26,7 +23,6 @@ CROPS = {
     "dec-onboarding-2": ("onboarding-2", 228, 898),               # breadcrumb through the page intro
     "dec-onboarding-3": ("onboarding-3", 159, 795),               # heading through eligibility
     # UW: the new home page on a phone, through the first school difference
-    "card-uw": ("uw-mobile", 0, 745),
     "dec-uw-1": ("uw-mobile", 0, 745),
 }
 
@@ -37,6 +33,15 @@ def wallet_bottom(im):
         r, g, b = px[x, y]
         if b > 70 and r < 60 and g < 70: last = y
     return last
+
+# home cards: every card image is a phone screen cut to the same 4:5 shape, top set so it ends at a break
+RATIO = 1.25
+CARDS = {"card-provider-matching": ("provider-matching-1", 36), "card-status-card": ("status-card-mobile", 228),
+         "card-onboarding": ("onboarding-1", 135), "card-uw": ("uw-mobile", 46)}
+for name, (src, top) in CARDS.items():
+    im = Image.open(f"{IMG}/{src}.webp"); bottom = top + round(im.width * RATIO)
+    im.crop((0, top, im.width, bottom)).save(f"{OUT}/{name}.webp", quality=88, method=6)
+    print(name, im.width, bottom - top)
 
 # boxes cut on both axes: name -> (source, left, top, right, bottom)
 BOXES = {

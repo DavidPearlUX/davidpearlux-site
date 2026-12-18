@@ -77,6 +77,9 @@ main{min-width:0;display:flex;flex-direction:column;gap:var(--s8)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
 .card{background:var(--surface);border-radius:var(--r-lg);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s5);text-decoration:none}
 .card .body{display:flex;flex-direction:column;gap:var(--s2);padding:0 var(--s2) var(--s2)}
+.card .frame{aspect-ratio:5/4;padding:var(--s5);container-type:inline-size}
+/* card images are 4:5 phone crops: size them from the frame width so they fill its height, padding included */
+.card .frame img{max-width:none;max-height:none;width:calc((80cqw - 48px) * .8);height:auto}
 .card h3{font-family:var(--serif);font-weight:400;font-size:var(--fs-25);line-height:1.2;letter-spacing:-.005em}
 .card:hover h3{color:var(--clay)}
 
@@ -254,7 +257,6 @@ details[open]>summary .plus::before{content:"\2212"}
   .hero img:nth-child(n+3){display:none}
   .hero img{width:calc((100% - 16px) / 2)}
   .hero.single img{width:auto}
-  .frame{padding:var(--s5)}
 }
 
 /* ---------- motion ---------- */
