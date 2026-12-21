@@ -27,9 +27,10 @@ def head(title, desc):
 <link rel="stylesheet" href="/assets/site.css">{GA}</head><body><a class="skip" href="#main">Skip to content</a>'''
 PH="Offline"
 CERAMICS=False  # turn on once the pots are photographed
+MARK="M28.16 10.86C29.41 13.87 28.53 18.83 26.90 21.92C25.27 25.01 21.61 28.76 18.38 29.39C15.14 30.02 9.88 28.01 7.47 25.68C5.06 23.35 3.80 18.84 3.91 15.41C4.03 11.98 5.59 7.05 8.17 5.13C10.75 3.20 16.07 2.91 19.40 3.87C22.73 4.82 26.91 7.85 28.16 10.86Z"
 def nav(cur):
     items=[("Work","/"),(PH,"/photos/"),("Resume","/resume.pdf")]
-    return '<nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><span class="mark" aria-hidden="true"></span></a>'+"".join(f'<a href="{u}"{" aria-current=\"page\"" if n==cur else ""}>{n}</a>' for n,u in items)+'</nav>'
+    return '<nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="'+MARK+'"/></svg></a>'+"".join(f'<a href="{u}"{" aria-current=\"page\"" if n==cur else ""}>{n}</a>' for n,u in items)+'</nav>'
 links=f'<p class="links"><a href="mailto:{EMAIL}">Email</a><span aria-hidden="true">/</span><a href="{LI}">LinkedIn</a><span aria-hidden="true">/</span><a href="/resume.pdf">Resume (PDF)</a></p>'
 ASIDE="Colorado designer with a camera, a pottery wheel, and a long list of places to go."
 def foot():
@@ -49,7 +50,7 @@ PAGES=[]
 def seo(path,s):
     url=SITE+path.replace("index.html","")
     PAGES.append(url)
-    extra=f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="David Pearl"><meta property="og:image" content="{SITE}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="David Pearl"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+    extra=f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="David Pearl"><meta property="og:image" content="{SITE}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="David Pearl"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
     if path=="/index.html": extra+='<script type="application/ld+json">'+json.dumps(PERSON)+'</script>'
     return s.replace('<link rel="stylesheet"',extra+'<link rel="stylesheet"',1)
 def write(path, s):
@@ -269,6 +270,8 @@ print("built")
 
 open(OUT+"/robots.txt","w").write("User-agent: *\nAllow: /\nSitemap: https://davidpearlux.com/sitemap.xml\n")
 open(OUT+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{u}</loc></url>" for u in PAGES)+'<url><loc>https://davidpearlux.com/resume.pdf</loc></url></urlset>\n')
-open(OUT+"/favicon.svg","w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 3c7 0 13 5 13 12.5S23.5 29 16 29 3 24 3 16.5 9 3 16 3z" fill="#9A3B1C"/></svg>')
+open(OUT+"/favicon.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="{MARK}" fill="#9A3B1C"/></svg>')
+for fn in ("favicon.ico","apple-touch-icon.png"):
+    shutil.copy(SRCDIR+"/static/"+fn,OUT+"/"+fn)
 im=Image.open(OUT+"/photos/img/mexico-city/img-e2803.webp").convert("RGB");w,h=im.size;t=int(w*630/1200);im.crop((0,(h-t)//2,w,(h-t)//2+t)).resize((1200,630)).save(OUT+"/assets/og.jpg",quality=85)
 print("seo files written")
