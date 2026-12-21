@@ -156,10 +156,14 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 
 <section id="motion"><h2>Motion</h2>
 <table><tr><th>Token</th><th>Value</th><th>Use</th></tr>
-<tr><td><code>--fast</code></td><td>160ms</td><td>Link and title color</td></tr>
-<tr><td><code>--med</code></td><td>240ms</td><td>Disclosure open and close, page transitions, lightbox</td></tr>
-<tr><td><code>--slow</code></td><td>420ms</td><td>Card image lift (4px), image fade-in, logo color</td></tr>
-<tr><td><code>--ease</code></td><td>cubic-bezier(.2,.7,.2,1)</td><td>Everything</td></tr></table>
+<tr><td><code>--fast</code></td><td>200ms</td><td>Link and title color</td></tr>
+<tr><td><code>--med</code></td><td>300ms</td><td>Disclosure open and close, page transitions, lightbox, a print leaving the pile</td></tr>
+<tr><td><code>--slow</code></td><td>500ms</td><td>Card image lift, prints settling, ceramics lift and tag</td></tr>
+<tr><td><code>--long</code></td><td>700ms</td><td>Case study sections rising in, image fade-in</td></tr>
+<tr><td><code>--ease</code></td><td>cubic-bezier(.2,0,0,1)</td><td>Things that stay on screen and move or change (Material 3 standard)</td></tr>
+<tr><td><code>--ease-enter</code></td><td>cubic-bezier(.05,.7,.1,1)</td><td>Things arriving: fast start, long gentle stop (Material 3 emphasized decelerate)</td></tr>
+<tr><td><code>--ease-exit</code></td><td>cubic-bezier(.3,0,.8,.15)</td><td>Things leaving: quick and quiet (Material 3 emphasized accelerate)</td></tr></table>
+<p class="meta">Exits run shorter than entrances. Big moves get more time than small ones. Stats count up over 1.6s, and staggered items start 120ms apart.</p>
 <p class="meta">All motion sits inside <code>prefers-reduced-motion: no-preference</code>. With reduced motion, nothing moves and the photo stacks stay on their first image.</p></section>
 
 <section id="components" class="col-24"><h2>Components</h2>
