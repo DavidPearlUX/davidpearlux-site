@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design system | David Pearl</title><meta name="description" content="The design tokens and components behind davidpearlux.com."><meta property="og:title" content="Design system | David Pearl"><meta property="og:description" content="The design tokens and components behind davidpearlux.com.">
 <link rel="preload" href="/assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-08FCHLLYYN"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-08FCHLLYYN");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='mailto:']");if(a)gtag("event","email_click",{link_text:a.textContent.trim(),page_path:location.pathname,transport_type:"beacon"});});</script></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><div class="side case"><nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><span class="mark" aria-hidden="true"></span></a><a href="/">Work</a><a href="/photos/">Photos</a><a href="/resume.pdf">Resume</a></nav>
+<link rel="stylesheet" href="/assets/site.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-08FCHLLYYN"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-08FCHLLYYN");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='mailto:']");if(a)gtag("event","email_click",{link_text:a.textContent.trim(),page_path:location.pathname,transport_type:"beacon"});});</script></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><div class="side case"><nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M28.16 10.86C29.41 13.87 28.53 18.83 26.90 21.92C25.27 25.01 21.61 28.76 18.38 29.39C15.14 30.02 9.88 28.01 7.47 25.68C5.06 23.35 3.80 18.84 3.91 15.41C4.03 11.98 5.59 7.05 8.17 5.13C10.75 3.20 16.07 2.91 19.40 3.87C22.73 4.82 26.91 7.85 28.16 10.86Z"/></svg></a><a href="/">Work</a><a href="/photos/">Offline</a><a href="/resume.pdf">Resume</a></nav>
 <div class="name" style="margin-top:72px"><h1>Design system</h1><div class="role">davidpearlux.com</div></div>
 <div class="toc"><span class="eyebrow">On this page</span><a href="#principles">Principles</a><a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Spacing</a><a href="#shape">Shape</a><a href="#layout">Layout</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#access">Accessibility</a><a href="#rules">Rules</a></div></div>
 <main id="main" class="ds">
@@ -51,7 +51,9 @@
 <tr><td><code>--border-strong</code></td><td>1px solid --ink</td><td>Stat tops and the next-case rule, where a line marks a conclusion</td></tr>
 <tr><td><code>--frame-shadow</code></td><td>0 0 0 1px rgba(36,33,29,.08)</td><td>A hairline that edges screenshots on the tint in case studies</td></tr>
 <tr><td><code>--shadow-lift</code></td><td>hairline plus 0 12px 32px rgba(36,33,29,.16)</td><td>Home thumbnails only: lifts the key artifact off the tint so the card reads first. Made from <code>--ink</code>, so it stays warm</td></tr>
-<tr><td><code>--shadow-lift-shape</code></td><td>drop-shadow(0 12px 16px rgba(36,33,29,.2))</td><td>The same lift as a filter, for a shaped object such as the Status Card, so the shadow follows its own corners</td></tr></table></section>
+<tr><td><code>--shadow-lift-shape</code></td><td>drop-shadow(0 12px 16px rgba(36,33,29,.2))</td><td>The same lift as a filter, for a shaped object such as the Status Card, so the shadow follows its own corners</td></tr>
+<tr><td><code>--shadow-print</code></td><td>Material 3 level 3: key 0 1px 3px at 30%, ambient 0 4px 8px 3px at 15%, in ink</td><td>Prints lower in the photo pile, which also dim to 90% brightness</td></tr>
+<tr><td><code>--shadow-print-top</code></td><td>Material 3 level 5: key 0 4px 4px at 30%, ambient 0 8px 12px 6px at 15%, in ink</td><td>The top print in the photo pile</td></tr></table></section>
 
 <section id="layout"><h2>Layout</h2>
 <table><tr><th>Token or rule</th><th>Value</th></tr>
@@ -69,15 +71,19 @@
 
 <section id="motion"><h2>Motion</h2>
 <table><tr><th>Token</th><th>Value</th><th>Use</th></tr>
-<tr><td><code>--fast</code></td><td>160ms</td><td>Link and title color</td></tr>
-<tr><td><code>--med</code></td><td>240ms</td><td>Disclosure open and close, page transitions, lightbox</td></tr>
-<tr><td><code>--slow</code></td><td>420ms</td><td>Card image lift (4px), image fade-in, logo color</td></tr>
-<tr><td><code>--ease</code></td><td>cubic-bezier(.2,.7,.2,1)</td><td>Everything</td></tr></table>
+<tr><td><code>--fast</code></td><td>200ms</td><td>Link and title color</td></tr>
+<tr><td><code>--med</code></td><td>300ms</td><td>Disclosure open and close, page transitions, lightbox, a print leaving the pile</td></tr>
+<tr><td><code>--slow</code></td><td>500ms</td><td>Card image lift, prints settling, ceramics lift and tag</td></tr>
+<tr><td><code>--long</code></td><td>700ms</td><td>Case study sections rising in, image fade-in</td></tr>
+<tr><td><code>--ease</code></td><td>cubic-bezier(.2,0,0,1)</td><td>Things that stay on screen and move or change (Material 3 standard)</td></tr>
+<tr><td><code>--ease-enter</code></td><td>cubic-bezier(.05,.7,.1,1)</td><td>Things arriving: fast start, long gentle stop (Material 3 emphasized decelerate)</td></tr>
+<tr><td><code>--ease-exit</code></td><td>cubic-bezier(.3,0,.8,.15)</td><td>Things leaving: quick and quiet (Material 3 emphasized accelerate)</td></tr></table>
+<p class="meta">Exits run shorter than entrances. Big moves get more time than small ones. Stats count up over 1.6s, and staggered items start 120ms apart.</p>
 <p class="meta">All motion sits inside <code>prefers-reduced-motion: no-preference</code>. With reduced motion, nothing moves and the photo stacks stay on their first image.</p></section>
 
 <section id="components" class="col-24"><h2>Components</h2>
 
-<h3>Navigation</h3><div class="spec on-paper"><nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><span class="mark" aria-hidden="true"></span></a><a href="/" aria-current="page">Work</a><a href="/photos/">Photos</a><a href="/resume.pdf">Resume</a></nav></div>
+<h3>Navigation</h3><div class="spec on-paper"><nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M28.16 10.86C29.41 13.87 28.53 18.83 26.90 21.92C25.27 25.01 21.61 28.76 18.38 29.39C15.14 30.02 9.88 28.01 7.47 25.68C5.06 23.35 3.80 18.84 3.91 15.41C4.03 11.98 5.59 7.05 8.17 5.13C10.75 3.20 16.07 2.91 19.40 3.87C22.73 4.82 26.91 7.85 28.16 10.86Z"/></svg></a><a href="/" aria-current="page">Work</a><a href="/photos/">Offline</a><a href="/resume.pdf">Resume</a></nav></div>
 <p class="meta">Mark, then Work, Photos, Resume. Current page gets a 2px clay underline. Sticky with a bottom rule below 1024.</p>
 
 <h3>Section label</h3><div class="spec on-paper"><p class="sec-h">Case studies</p></div>

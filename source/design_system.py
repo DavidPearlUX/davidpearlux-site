@@ -138,7 +138,9 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td><code>--border-strong</code></td><td>1px solid --ink</td><td>Stat tops and the next-case rule, where a line marks a conclusion</td></tr>
 <tr><td><code>--frame-shadow</code></td><td>0 0 0 1px rgba(36,33,29,.08)</td><td>A hairline that edges screenshots on the tint in case studies</td></tr>
 <tr><td><code>--shadow-lift</code></td><td>hairline plus 0 12px 32px rgba(36,33,29,.16)</td><td>Home thumbnails only: lifts the key artifact off the tint so the card reads first. Made from <code>--ink</code>, so it stays warm</td></tr>
-<tr><td><code>--shadow-lift-shape</code></td><td>drop-shadow(0 12px 16px rgba(36,33,29,.2))</td><td>The same lift as a filter, for a shaped object such as the Status Card, so the shadow follows its own corners</td></tr></table></section>
+<tr><td><code>--shadow-lift-shape</code></td><td>drop-shadow(0 12px 16px rgba(36,33,29,.2))</td><td>The same lift as a filter, for a shaped object such as the Status Card, so the shadow follows its own corners</td></tr>
+<tr><td><code>--shadow-print</code></td><td>Material 3 level 3: key 0 1px 3px at 30%, ambient 0 4px 8px 3px at 15%, in ink</td><td>Prints lower in the photo pile, which also dim to 90% brightness</td></tr>
+<tr><td><code>--shadow-print-top</code></td><td>Material 3 level 5: key 0 4px 4px at 30%, ambient 0 8px 12px 6px at 15%, in ink</td><td>The top print in the photo pile</td></tr></table></section>
 
 <section id="layout"><h2>Layout</h2>
 <table><tr><th>Token or rule</th><th>Value</th></tr>
@@ -156,10 +158,14 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 
 <section id="motion"><h2>Motion</h2>
 <table><tr><th>Token</th><th>Value</th><th>Use</th></tr>
-<tr><td><code>--fast</code></td><td>160ms</td><td>Link and title color</td></tr>
-<tr><td><code>--med</code></td><td>240ms</td><td>Disclosure open and close, page transitions, lightbox</td></tr>
-<tr><td><code>--slow</code></td><td>420ms</td><td>Card image lift (4px), image fade-in, logo color</td></tr>
-<tr><td><code>--ease</code></td><td>cubic-bezier(.2,.7,.2,1)</td><td>Everything</td></tr></table>
+<tr><td><code>--fast</code></td><td>200ms</td><td>Link and title color</td></tr>
+<tr><td><code>--med</code></td><td>300ms</td><td>Disclosure open and close, page transitions, lightbox, a print leaving the pile</td></tr>
+<tr><td><code>--slow</code></td><td>500ms</td><td>Card image lift, prints settling, ceramics lift and tag</td></tr>
+<tr><td><code>--long</code></td><td>700ms</td><td>Case study sections rising in, image fade-in</td></tr>
+<tr><td><code>--ease</code></td><td>cubic-bezier(.2,0,0,1)</td><td>Things that stay on screen and move or change (Material 3 standard)</td></tr>
+<tr><td><code>--ease-enter</code></td><td>cubic-bezier(.05,.7,.1,1)</td><td>Things arriving: fast start, long gentle stop (Material 3 emphasized decelerate)</td></tr>
+<tr><td><code>--ease-exit</code></td><td>cubic-bezier(.3,0,.8,.15)</td><td>Things leaving: quick and quiet (Material 3 emphasized accelerate)</td></tr></table>
+<p class="meta">Exits run shorter than entrances. Big moves get more time than small ones. Stats count up over 1.6s, and staggered items start 120ms apart.</p>
 <p class="meta">All motion sits inside <code>prefers-reduced-motion: no-preference</code>. With reduced motion, nothing moves and the photo stacks stay on their first image.</p></section>
 
 <section id="components" class="col-24"><h2>Components</h2>
