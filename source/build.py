@@ -17,6 +17,7 @@ shutil.copy(SRCDIR+"/static/resume.pdf", OUT+"/resume.pdf")
 shutil.copy(SRCDIR+"/static/_redirects", OUT+"/_redirects")
 
 FADE='<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll(".card img,.grid img,.dec img,.hero img").forEach(function(i){if(i.complete)return;i.classList.add("fade");i.addEventListener("load",function(){i.classList.add("in")},{once:true})})})();</script>'
+MOTION='<div class="progress" aria-hidden="true"></div><script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var bar=document.querySelector(".progress"),tk=0;function prog(){tk=0;var h=document.documentElement,m=h.scrollHeight-innerHeight;bar.style.scale=(m>0?Math.min(1,scrollY/m):0)+" 1"}addEventListener("scroll",function(){if(!tk){tk=1;requestAnimationFrame(prog)}},{passive:true});prog();var vh=innerHeight,io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add("in");if(e.target.matches(".stats div"))count(e.target.querySelector("b"))})},{rootMargin:"0px 0px -10% 0px"});document.querySelectorAll(".cs .hero,.cs .stats div,.cs .prose,.cs .dec,.cs .next").forEach(function(el,k){if(el.getBoundingClientRect().top<vh*.9)return;el.classList.add("rv");if(el.matches(".stats div"))el.style.transitionDelay=([].indexOf.call(el.parentNode.children,el)*80)+"ms";io.observe(el)});function count(b){var f=b.textContent,nums=f.match(/\\d+/g);if(!nums)return;b.setAttribute("aria-label",f);var t0=null;function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3),i=0;b.textContent=f.replace(/\\d+/g,function(n){return Math.round(+nums[i++]*e)});if(k<1)requestAnimationFrame(step);else b.textContent=f}requestAnimationFrame(step)}})();</script>'
 GA='<script async src="https://www.googletagmanager.com/gtag/js?id=G-08FCHLLYYN"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-08FCHLLYYN");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'mailto:\']");if(a)gtag("event","email_click",{link_text:a.textContent.trim(),page_path:location.pathname,transport_type:"beacon"});});</script>'
 EMAIL="davidpearlux@gmail.com"; LI="https://www.linkedin.com/in/davidpearlux"
 def head(title, desc):
@@ -162,7 +163,7 @@ for i,c in enumerate(CASES):
 <details class="mobile-glance"><summary>At a glance<i class="plus" aria-hidden="true"></i></summary>{gl}</details></header>
 {secs}<section class="decisions" id="decisions"><h2>Key decisions</h2>{decs}</section>
 <section class="prose" id="next"><h2>What I&#39;d do next</h2>{nxt}</section>
-<a class="next" href="/work/{nx["slug"]}/"><span class="meta">Next case study</span><span class="serif">{nx["h1"]}</span></a>{foot()}</main></div>'''
+<a class="next" href="/work/{nx["slug"]}/"><span class="meta">Next case study</span><span class="serif">{nx["h1"]}</span></a>{foot()}</main></div>'''+MOTION
     write(f"/work/{c['slug']}/index.html", page)
 
 # PHOTOS
@@ -171,6 +172,17 @@ ALB=json.load(open(SRCDIR+"/albums.json"))
 RECS={a["slug"]:a.get("recs",[]) for a in ALB}
 MAPAREA={a["slug"]:a.get("mapArea",a["name"]) for a in ALB}
 PLACES=[(a["slug"],a["name"],a["country"],a["year"],a["cover"]) for a in ALB]
+POTS=[("vase","M30 0h20v10c0 6 18 14 18 40 0 30-10 50-28 50S12 80 12 50c0-26 18-34 18-40z"),
+("bud","M34 0h12v18c14 8 22 22 22 42 0 26-12 40-28 40S12 86 12 60c0-20 8-34 22-42z"),
+("mug","M10 10h52v80c0 6-4 10-10 10H20c-6 0-10-4-10-10zM62 30h8c8 0 12 6 12 16s-4 16-12 16h-8v-8h8c3 0 4-3 4-8s-1-8-4-8h-8z"),
+("bowl","M0 30h100c0 40-22 60-50 60S0 70 0 30z"),
+("jar","M24 0h32v12c10 4 16 14 16 30v40c0 12-8 18-18 18H26c-10 0-18-6-18-18V42c0-16 6-26 16-30z"),
+("cup","M14 20h52l-6 70c0 6-4 10-10 10H30c-6 0-10-4-10-10z")]
+def pot(k,n,d):
+    w=100 if n=="bowl" else 84 if n=="mug" else 80
+    return f'''<li class="pot"><button type="button" aria-describedby="tag{k}"><svg viewBox="0 0 {w} 100" width="{w*1.4:.0f}" height="140" aria-hidden="true"><path d="{d}"/></svg><span class="sr">Placeholder piece {k+1}</span></button><div class="tag" id="tag{k}" role="tooltip"><span class="eyebrow">pot-0{k+1}</span><span class="serif">Piece name</span><span class="meta">Clay and glaze, from your notes</span></div></li>'''
+SHELF='<ul class="shelf">'+"".join(pot(k,n,d) for k,(n,d) in enumerate(POTS))+'</ul>'
+TOGGLEJS='<script>(function(){var bs=[].slice.call(document.querySelectorAll(".seg button"));function show(id,push){bs.forEach(function(b){var on=b.dataset.p===id;b.setAttribute("aria-pressed",on);document.getElementById(b.dataset.p).hidden=!on});if(push)history.replaceState(null,"","#"+id)}bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.p,1)})});if(location.hash==="#ceramics")show("ceramics");document.querySelectorAll(".pot button").forEach(function(b){b.addEventListener("click",function(){var li=b.parentNode,on=li.classList.toggle("open");document.querySelectorAll(".pot.open").forEach(function(o){if(o!==li)o.classList.remove("open")})})})})();</script>'
 def aside_ph(cur):
     name='<div class="name"><h1>Photos</h1><div class="role">David Pearl</div></div>' if cur is None else '<div class="name"><div class="n">Photos</div><div class="role">David Pearl</div></div>'
     albums='' if cur is None else '<nav class="albums" aria-label="Places">'+"".join(f'<a href="/photos/{s}/"{" aria-current=\"page\"" if s==cur else ""}><span>{n}</span><span class="muted num">{y}</span></a>' for s,n,c,y,_ in PLACES)+'</nav>'
@@ -200,7 +212,7 @@ def stack(s,cv):
     picks=[cv]+[p["thumb"].split("/")[-1].replace("-thumb.webp","") for p in ps if cv not in p["thumb"]][1:9:2][:3]
     return '<div class="stack" data-stack>'+"".join(f'<img src="/photos/img/{s}/{cover(s,n)}" alt="" width="1600" height="1200" loading="lazy"{" class=\"on\"" if k==0 else ""}>' for k,n in enumerate(picks))+'</div>'
 idx="".join(f'<a class="place{" feature" if k==0 and len(PLACES)%2 else ""}" href="/photos/{s}/">{stack(s,cv)}<div><h3 class="serif">{n}</h3><div class="serif sub">{c}</div><div class="meta">{y}. {sum(1 for p in data["photos"] if p["album"]==s)} photos</div></div></a>' for k,(s,n,c,y,cv) in enumerate(PLACES))
-write("/photos/index.html", head("Photos | David Pearl","Pictures from the places David Pearl travels.")+f'<div class="layout">{aside_ph(None)}<main id="main"><section class="col-24"><h2 class="sec-h">Places</h2><div class="places">{idx}</div></section>{foot()}</main></div>'+STACKJS)
+write("/photos/index.html", head("Photos | David Pearl","Pictures from the places David Pearl travels.")+f'<div class="layout">{aside_ph(None)}<main id="main"><div class="seg" role="group" aria-label="Show"><button type="button" data-p="places" aria-pressed="true">Places</button><button type="button" data-p="ceramics" aria-pressed="false">Ceramics</button></div><section class="col-24" id="places"><h2 class="sec-h">Places</h2><div class="places">{idx}</div></section><section class="col-24" id="ceramics" hidden><div class="cer-h"><h2 class="sec-h">Ceramics</h2><p class="meta">Wheel-thrown stoneware. Placeholders until the real pieces are photographed.</p></div>{SHELF}</section>{foot()}</main></div>'+STACKJS+TOGGLEJS)
 JS='''<script>(function(){var b=[].slice.call(document.querySelectorAll(".grid button")),box=document.querySelector(".box"),img=box.querySelector("img"),cap=box.querySelector(".c"),i=0,last;
 function show(n){i=(n+b.length)%b.length;img.style.opacity=0;var s=b[i].dataset.full;var pre=new Image();pre.onload=function(){img.src=s;img.style.opacity=1};pre.src=s;img.alt=b[i].querySelector("img").alt;cap.textContent=(i+1)+" of "+b.length}
 function open(n){last=document.activeElement;show(n);box.hidden=false;box.querySelector(".x").focus();document.body.style.overflow="hidden"}

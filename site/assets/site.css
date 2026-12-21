@@ -318,3 +318,32 @@ details[open]>summary .plus::before{content:"\2212"}
 .col-24{display:flex;flex-direction:column;gap:var(--s5)}
 .col-16{display:flex;flex-direction:column;gap:var(--s4)}
 @media (min-width:1024px){.foot .aside{display:none}}
+
+/* ---------- photos: places | ceramics ---------- */
+[hidden]{display:none!important}
+.seg{display:inline-flex;align-self:flex-start;width:fit-content;gap:var(--s1);padding:var(--s1);background:var(--tint);border-radius:var(--r-pill);margin-bottom:var(--s6)}
+.seg button{font:500 var(--fs-14)/1 var(--sans);color:var(--muted);background:none;border:0;border-radius:var(--r-pill);padding:var(--s3) var(--s4);min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--frame-shadow)}
+.seg button:hover{color:var(--ink)}
+.cer-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);flex-wrap:wrap}
+.shelf{list-style:none;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);padding:var(--s9) var(--s4) 0;border-bottom:var(--border-strong);margin-top:var(--s5)}
+.pot{position:relative;display:flex;justify-content:center}
+.pot button{background:none;border:0;padding:0;cursor:pointer;display:block;border-radius:var(--r-sm)}
+.pot svg{display:block;width:auto;height:clamp(80px,10vw,140px);fill:var(--tint);stroke:var(--line);stroke-width:1}
+.pot .tag{position:absolute;bottom:calc(100% + var(--s3));left:50%;translate:-50% var(--s2);width:max-content;max-width:200px;display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3);background:var(--surface);border:var(--border);border-radius:var(--r-sm);box-shadow:var(--frame-shadow);opacity:0;pointer-events:none;z-index:2}
+.pot .tag .serif{font-size:var(--fs-20);line-height:1.2}
+.pot:hover .tag,.pot:focus-within .tag,.pot.open .tag{opacity:1;translate:-50% 0}
+.pot:hover svg,.pot:focus-within svg,.pot.open svg{filter:var(--shadow-lift-shape)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:639px){.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8) 0;padding:var(--s8) 0 0;border-bottom:0}.pot{border-bottom:var(--border-strong);padding:0 var(--s2)}.pot svg{height:72px}.pot:nth-child(3n+1) .tag{left:0;translate:0 var(--s2)}.pot:nth-child(3n+1):is(:hover,:focus-within,.open) .tag{translate:0 0}.pot:nth-child(3n) .tag{left:auto;right:0;translate:0 var(--s2)}.pot:nth-child(3n):is(:hover,:focus-within,.open) .tag{translate:0 0}}
+
+/* ---------- case study motion ---------- */
+.progress{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .progress{display:block;position:fixed;top:0;left:0;right:0;height:2px;background:var(--ink);transform-origin:0 50%;scale:0 1;z-index:20;pointer-events:none}
+  .rv{opacity:0;translate:0 var(--s4);transition:opacity var(--slow) var(--ease),translate var(--slow) var(--ease)}
+  .rv.in{opacity:1;translate:0 0}
+  .pot svg{transition:translate var(--med) var(--ease),filter var(--med) var(--ease)}
+  .pot:hover svg,.pot:focus-within svg,.pot.open svg{translate:0 calc(-1 * var(--s2))}
+  .pot .tag{transition:opacity var(--med) var(--ease),translate var(--med) var(--ease)}
+}
