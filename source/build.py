@@ -26,6 +26,7 @@ def head(title, desc):
 <link rel="preload" href="/assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">{GA}</head><body><a class="skip" href="#main">Skip to content</a>'''
 PH="Offline"
+CERAMICS=False  # turn on once the pots are photographed
 def nav(cur):
     items=[("Work","/"),(PH,"/photos/"),("Resume","/resume.pdf")]
     return '<nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><span class="mark" aria-hidden="true"></span></a>'+"".join(f'<a href="{u}"{" aria-current=\"page\"" if n==cur else ""}>{n}</a>' for n,u in items)+'</nav>'
@@ -215,7 +216,7 @@ def aside_ph(cur):
     name=f'<div class="name"><h1>{PH}</h1><div class="role">David Pearl</div></div>' if cur is None else f'<div class="name"><div class="n">{PH}</div><div class="role">David Pearl</div></div>'
     albums='' if cur is None else '<nav class="albums" aria-label="Places">'+"".join(f'<a href="/photos/{s}/"{" aria-current=\"page\"" if s==cur else ""}><span>{n}</span><span class="muted num">{y}</span></a>' for s,n,c,y,_ in PLACES)+'</nav>'
     return f'''<div class="side">{nav(PH)}{name}
-<p class="lede">Pictures from the places I travel, and the pots I make.</p>
+<p class="lede">Pictures from the places I travel{", and the pots I make" if CERAMICS else ""}.</p>
 <p class="meta intro">Shot on a Sony a6000 with a Sigma 30mm lens, or an iPhone 15 Pro with the Camera app by Not Boring Software.</p>
 {albums}{links}<div class="loc meta">Denver, Colorado</div></div>'''
 STACKJS='<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("[data-stack]").forEach(function(st){var im=st.querySelectorAll("img"),i=0,t=null;if(im.length<2)return;function go(n){im[i].classList.remove("on");i=n%im.length;im[i].classList.add("on")}function start(){if(t)return;go(i+1);t=setInterval(function(){go(i+1)},2400)}function stop(){clearInterval(t);t=null;go(0)}var a=st.closest("a");if(matchMedia("(hover: hover)").matches){a.addEventListener("pointerenter",start);a.addEventListener("pointerleave",stop);a.addEventListener("focus",start);a.addEventListener("blur",stop)}else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();var n=0;var r=setInterval(function(){go(i+1);if(++n>=im.length){clearInterval(r)}},2400)}},{threshold:.6});io.observe(st)}})})();</script>'
@@ -240,7 +241,9 @@ def stack(s,cv):
     picks=[cv]+[p["thumb"].split("/")[-1].replace("-thumb.webp","") for p in ps if cv not in p["thumb"]][1:9:2][:3]
     return '<div class="stack" data-stack>'+"".join(f'<img src="/photos/img/{s}/{cover(s,n)}" alt="" width="1600" height="1200" loading="lazy"{" class=\"on\"" if k==0 else ""}>' for k,n in enumerate(picks))+'</div>'
 idx="".join(f'<a class="place{" feature" if k==0 and len(PLACES)%2 else ""}" href="/photos/{s}/">{stack(s,cv)}<div><h3 class="serif">{n}</h3><div class="serif sub">{c}</div><div class="meta">{y}. {sum(1 for p in data["photos"] if p["album"]==s)} photos</div></div></a>' for k,(s,n,c,y,cv) in enumerate(PLACES))
-write("/photos/index.html", head("Offline | David Pearl","Photos from the places David Pearl travels, and the pots he makes.")+f'<div class="layout">{aside_ph(None)}<main id="main"><div class="seg" role="group" aria-label="Show"><button type="button" data-p="photos" aria-pressed="true">Photos</button><button type="button" data-p="ceramics" aria-pressed="false">Ceramics</button></div><div id="photos">{pile()}<section class="col-24"><h2 class="sec-h">Albums</h2><div class="places">{idx}</div></section></div><section class="col-24" id="ceramics" hidden><div class="cer-h"><h2 class="sec-h">Ceramics</h2><p class="meta">Placeholders until the real pieces are photographed.</p></div>{SHELF}</section>{foot()}</main></div>'+STACKJS+TOGGLEJS+PILEJS)
+SEG='<div class="seg" role="group" aria-label="Show"><button type="button" data-p="photos" aria-pressed="true">Photos</button><button type="button" data-p="ceramics" aria-pressed="false">Ceramics</button></div>' if CERAMICS else ''
+CER=f'<section class="col-24" id="ceramics" hidden><div class="cer-h"><h2 class="sec-h">Ceramics</h2><p class="meta">Placeholders until the real pieces are photographed.</p></div>{SHELF}</section>' if CERAMICS else ''
+write("/photos/index.html", head("Offline | David Pearl","Photos from the places David Pearl travels.")+f'<div class="layout">{aside_ph(None)}<main id="main">{SEG}<div id="photos">{pile()}<section class="col-24"><h2 class="sec-h">Albums</h2><div class="places">{idx}</div></section></div>{CER}{foot()}</main></div>'+STACKJS+(TOGGLEJS if CERAMICS else "")+PILEJS)
 JS='''<script>(function(){var b=[].slice.call(document.querySelectorAll(".grid button")),box=document.querySelector(".box"),img=box.querySelector("img"),cap=box.querySelector(".c"),i=0,last;
 function show(n){i=(n+b.length)%b.length;img.style.opacity=0;var s=b[i].dataset.full;var pre=new Image();pre.onload=function(){img.src=s;img.style.opacity=1};pre.src=s;img.alt=b[i].querySelector("img").alt;cap.textContent=(i+1)+" of "+b.length}
 function open(n){last=document.activeElement;show(n);box.hidden=false;box.querySelector(".x").focus();document.body.style.overflow="hidden"}
