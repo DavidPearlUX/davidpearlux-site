@@ -32,7 +32,7 @@ def nav(cur):
     items=[("Work","/"),(PH,"/photos/"),("Resume","/resume.pdf")]
     return '<nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="'+MARK+'"/></svg></a>'+"".join(f'<a href="{u}"{" aria-current=\"page\"" if n==cur else ""}>{n}</a>' for n,u in items)+'</nav>'
 links=f'<p class="links"><a href="mailto:{EMAIL}">Email</a><span aria-hidden="true">/</span><a href="{LI}">LinkedIn</a><span aria-hidden="true">/</span><a href="/resume.pdf">Resume (PDF)</a></p>'
-ASIDE="Colorado designer with a camera, a pottery wheel, and a long list of places to go."
+ASIDE="Denver designer with a camera, a pottery wheel, and a long list of places to go."
 def foot():
     return f'<footer class="foot"><p class="serif">Get in touch</p>{links}<p class="aside">{ASIDE}</p><p class="meta">Denver, Colorado</p></footer>'
 _SIZES={}
