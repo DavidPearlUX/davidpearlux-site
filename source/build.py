@@ -25,7 +25,7 @@ def head(title, desc):
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <link rel="preload" href="/assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">{GA}</head><body><a class="skip" href="#main">Skip to content</a>'''
-PH="Off hours"
+PH="Offline"
 def nav(cur):
     items=[("Work","/"),(PH,"/photos/"),("Resume","/resume.pdf")]
     return '<nav class="nav" aria-label="Main"><a href="/" aria-label="David Pearl, home"><span class="mark" aria-hidden="true"></span></a>'+"".join(f'<a href="{u}"{" aria-current=\"page\"" if n==cur else ""}>{n}</a>' for n,u in items)+'</nav>'
@@ -248,7 +248,7 @@ def stack(s,cv):
     picks=[cv]+[p["thumb"].split("/")[-1].replace("-thumb.webp","") for p in ps if cv not in p["thumb"]][1:9:2][:3]
     return '<div class="stack" data-stack>'+"".join(f'<img src="/photos/img/{s}/{cover(s,n)}" alt="" width="1600" height="1200" loading="lazy"{" class=\"on\"" if k==0 else ""}>' for k,n in enumerate(picks))+'</div>'
 idx="".join(f'<a class="place{" feature" if k==0 and len(PLACES)%2 else ""}" href="/photos/{s}/">{stack(s,cv)}<div><h3 class="serif">{n}</h3><div class="serif sub">{c}</div><div class="meta">{y}. {sum(1 for p in data["photos"] if p["album"]==s)} photos</div></div></a>' for k,(s,n,c,y,cv) in enumerate(PLACES))
-write("/photos/index.html", head("Photos | David Pearl","Pictures from the places David Pearl travels.")+f'<div class="layout">{aside_ph(None)}<main id="main">{pile()}<div class="seg" role="group" aria-label="Show"><button type="button" data-p="places" aria-pressed="true">Albums</button><button type="button" data-p="ceramics" aria-pressed="false">Ceramics</button></div><section class="col-24" id="places"><h2 class="sec-h">Albums</h2><div class="places">{idx}</div></section><section class="col-24" id="ceramics" hidden><div class="cer-h"><h2 class="sec-h">Ceramics</h2><p class="meta">Placeholders until the real pieces are photographed.</p></div>{SHELF}</section>{foot()}</main></div>'+STACKJS+TOGGLEJS+PILEJS)
+write("/photos/index.html", head("Offline | David Pearl","Photos from the places David Pearl travels, and the pots he makes.")+f'<div class="layout">{aside_ph(None)}<main id="main"><div class="seg" role="group" aria-label="Show"><button type="button" data-p="photos" aria-pressed="true">Photos</button><button type="button" data-p="ceramics" aria-pressed="false">Ceramics</button></div><div id="photos">{pile()}<section class="col-24"><h2 class="sec-h">Albums</h2><div class="places">{idx}</div></section></div><section class="col-24" id="ceramics" hidden><div class="cer-h"><h2 class="sec-h">Ceramics</h2><p class="meta">Placeholders until the real pieces are photographed.</p></div>{SHELF}</section>{foot()}</main></div>'+STACKJS+TOGGLEJS+PILEJS)
 JS='''<script>(function(){var b=[].slice.call(document.querySelectorAll(".grid button")),box=document.querySelector(".box"),img=box.querySelector("img"),cap=box.querySelector(".c"),i=0,last;
 function show(n){i=(n+b.length)%b.length;img.style.opacity=0;var s=b[i].dataset.full;var pre=new Image();pre.onload=function(){img.src=s;img.style.opacity=1};pre.src=s;img.alt=b[i].querySelector("img").alt;cap.textContent=(i+1)+" of "+b.length}
 function open(n){last=document.activeElement;show(n);box.hidden=false;box.querySelector(".x").focus();document.body.style.overflow="hidden"}
@@ -262,7 +262,7 @@ var sx=null;box.addEventListener("touchstart",function(e){sx=e.touches[0].client
 for s,n,c,y,_ in PLACES:
     ps=[p for p in data["photos"] if p["album"]==s]
     grid="".join(f'<button type="button" data-full="/photos/{p["full"]}" aria-label="Open photo {k+1} of {len(ps)}"><img src="/photos/{p["thumb"]}" alt="{html.escape(p.get("alt",""))}" width="{p["w"]}" height="{p["h"]}" loading="lazy"></button>' for k,p in enumerate(ps))
-    pg=head(f"{n} | Photos | David Pearl",f"Photos from {n}, {c}, {y}.")+f'''<div class="layout">{aside_ph(s)}<main id="main"><section class="col-24">
+    pg=head(f"{n} | Offline | David Pearl",f"Photos from {n}, {c}, {y}.")+f'''<div class="layout">{aside_ph(s)}<main id="main"><section class="col-24">
 <div class="album-h"><div><h1>{n}</h1><div class="sub">{c}</div><span class="meta">{y}. {len(ps)} photos</span></div><a class="meta" href="/photos/">All places</a></div>
 {'<div class="album">' if RECS.get(s) else ''}<div class="grid">{grid}</div>{recs_html(s,MAPAREA[s]) if RECS.get(s) else ''}{'</div>' if RECS.get(s) else ''}</section>{foot()}</main></div>
 <div class="box" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><img src="" alt=""><button class="x" type="button">Close</button><button class="p" type="button" aria-label="Previous photo">←</button><button class="n" type="button" aria-label="Next photo">→</button><div class="c" aria-live="polite"></div></div>{JS}'''
