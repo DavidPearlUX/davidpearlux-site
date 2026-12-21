@@ -360,6 +360,10 @@ details[open]>summary .plus::before{content:"\2212"}
 .pile-cap .num{font-variant-numeric:tabular-nums}
 .pile-cap .serif{font-size:var(--fs-25);line-height:1.2}
 .pile-cap .desc{color:var(--soft)}
+.exif{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s4);margin:var(--s2) 0;font-size:var(--fs-13)}
+.exif div{display:contents}
+.exif dt{color:var(--muted)}
+.exif dd{margin:0;color:var(--ink)}
 .pile-nav{display:flex;gap:var(--s2);margin-top:var(--s3)}
 .pile-nav button{font:500 var(--fs-14)/1 var(--sans);color:var(--ink);background:var(--surface);border:var(--border);border-radius:var(--r-pill);padding:var(--s3) var(--s4);min-height:44px;cursor:pointer}
 .pile-nav button:hover{border-color:var(--ink)}

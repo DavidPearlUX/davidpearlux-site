@@ -187,28 +187,20 @@ TOGGLEJS='<script>(function(){var bs=[].slice.call(document.querySelectorAll(".s
 
 def pile():
     import random
-    by={}
-    for p in data["photos"]: by.setdefault(p["album"],[]).append(p)
-    picks=[]
-    for s_,n_,c_,y_,_ in PLACES:
-        ps=by[s_];step=max(1,len(ps)//4)
-        picks.append([(p,n_,c_,y_) for p in ps[::step][:4]])
-    order=[x for grp in zip(*picks) for x in grp]
-    rnd=random.Random(7)
-    out=[]
-    for k,(p,n_,c_,y_) in enumerate(order):
-        r=rnd.uniform(-5,5)
-        src="/photos/"+p["full"]
-        a=p["alt"].replace('"','&quot;')
-        out.append(f'<figure class="print" style="--r:{r:.1f}deg" data-place="{n_}" data-where="{c_}" data-year="{y_}" data-album="/photos/{p["album"]}/" data-alt="{a}"><img data-src="{src}" alt="{a}" width="{p["w"]}" height="{p["h"]}" draggable="false"></figure>')
+    P={p["full"].split("/")[-1][:-5]:p for p in data["photos"]}
+    rnd=random.Random(7);out=[]
+    for e in json.load(open(SRCDIR+"/pile.json")):
+        p=P[e["photo"]];r=rnd.uniform(-5,5)
+        q=lambda v:html.escape(v,quote=True)
+        out.append(f'<figure class="print" style="--r:{r:.1f}deg" data-title="{q(e["title"])}" data-line="{q(e["line"])}" data-where="{q(e["where"])}" data-when="{q(e["when"])}" data-camera="{q(e["camera"])}" data-settings="{q(e["settings"])}" data-album="/photos/{e["album"]}/"><img data-src="/photos/{p["full"]}" alt="{q(p["alt"])}" width="{p["w"]}" height="{p["h"]}" draggable="false"></figure>')
     n=len(out)
     return f'''<section class="pile-wrap" aria-label="Photo pile"><div class="pile" tabindex="0" role="group" aria-roledescription="photo pile" aria-label="Photos, use arrow keys to flip">{"".join(out)}</div>
-<div class="pile-cap" aria-live="polite"><span class="eyebrow num"><span data-i>01</span> / {n:02d}</span><span class="serif" data-place></span><span class="meta" data-where></span><p class="desc" data-alt></p><a href="#" data-album>Open the album</a>
+<div class="pile-cap" aria-live="polite"><span class="eyebrow num"><span data-i>01</span> / {n:02d}</span><span class="serif" data-title></span><p class="desc" data-line></p><dl class="exif"><div><dt>Where</dt><dd data-where></dd></div><div><dt>When</dt><dd data-when></dd></div><div><dt>Camera</dt><dd data-camera></dd></div><div data-settings-row hidden><dt>Settings</dt><dd data-settings></dd></div></dl><a href="#" data-album>Open the album</a>
 <div class="pile-nav"><button type="button" data-prev aria-label="Previous photo">Back</button><button type="button" data-next aria-label="Next photo">Next</button></div><span class="meta pile-hint">Drag, swipe or use the arrow keys.</span></div></section>'''
 PILEJS='''<script>(function(){var pile=document.querySelector(".pile");if(!pile)return;var ps=[].slice.call(pile.querySelectorAll(".print")),n=ps.length,i=0,busy=0,rm=matchMedia("(prefers-reduced-motion: reduce)").matches,cap=document.querySelector(".pile-cap"),SH=4;
 function load(f){var im=f.querySelector("img");if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src")}}
 function lay(){for(var k=0;k<n;k++){var f=ps[(i+k)%n],d=k;f.style.zIndex=n-k;f.classList.toggle("v",d<SH);f.classList.toggle("top",d===0);f.setAttribute("aria-hidden",d!==0);if(d<SH+1)load(f);f.style.translate="calc(-50% + "+(d*6)+"px) calc(-50% + "+(d*4)+"px)";f.style.opacity=d<SH?1:0}
-var t=ps[i];cap.classList.add("swap");setTimeout(function(){cap.querySelector("[data-i]").textContent=String(i+1).padStart(2,"0");cap.querySelector("[data-place]").textContent=t.dataset.place;cap.querySelector("[data-where]").textContent=t.dataset.where+", "+t.dataset.year;cap.querySelector("[data-alt]").textContent=t.dataset.alt;cap.querySelector("[data-album]").href=t.dataset.album;cap.classList.remove("swap")},rm?0:150)}
+var t=ps[i];cap.classList.add("swap");setTimeout(function(){cap.querySelector("[data-i]").textContent=String(i+1).padStart(2,"0");["title","line","where","when","camera","settings"].forEach(function(k){cap.querySelector("[data-"+k+"]").textContent=t.dataset[k]});cap.querySelector("[data-settings-row]").hidden=!t.dataset.settings;cap.querySelector("[data-album]").href=t.dataset.album;cap.classList.remove("swap")},rm?0:150)}
 function go(dir,dx){if(busy)return;var t=ps[i];if(rm){i=(i+(dir>0?1:n-1))%n;lay();return}busy=1;
 if(dir>0){t.classList.remove("settle");t.classList.add("out");t.style.translate="calc(-50% + "+(dx<0?-1:1)*120+"%) -50%";t.style.rotate=(dx<0?-14:14)+"deg";t.style.opacity=0;setTimeout(function(){t.classList.remove("out");t.style.rotate="";i=(i+1)%n;ps.forEach(function(f){f.classList.remove("settle")});var last=t;last.style.translate="calc(-50% + 24px) calc(-50% + 16px)";requestAnimationFrame(function(){requestAnimationFrame(function(){ps.forEach(function(f){f.classList.add("settle")});lay();setTimeout(function(){busy=0},500)})})},300)}
 else{var b=ps[(i+n-1)%n];b.classList.remove("settle");b.style.zIndex=n+1;b.classList.add("v");load(b);b.style.translate="calc(-50% - 120%) -50%";b.style.rotate="-14deg";b.style.opacity=0;requestAnimationFrame(function(){requestAnimationFrame(function(){ps.forEach(function(f){f.classList.add("settle")});b.style.rotate="";i=(i+n-1)%n;lay();setTimeout(function(){busy=0},500)})})}}
