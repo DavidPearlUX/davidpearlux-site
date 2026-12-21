@@ -365,6 +365,10 @@ details[open]>summary .plus::before{content:"\2212"}
 .pile-cap .serif{font-size:var(--fs-25);line-height:1.2}
 .pile-cap .desc{color:var(--soft)}
 .exif{list-style:none;padding:0;display:flex;flex-direction:column;gap:var(--s1);margin:var(--s1) 0 var(--s2);font-size:var(--fs-13);color:var(--muted)}
+.pile-count{display:inline-flex;align-items:center;gap:var(--s2)}
+.pile-count button{font:inherit;color:var(--muted);background:none;border:0;padding:0 var(--s2);min-width:44px;min-height:44px;cursor:pointer}
+.pile-count button:first-child{margin-left:calc(-1 * var(--s3))}
+.pile-count button:hover{color:var(--clay)}
 .pile-nav{display:flex;gap:var(--s2);margin-top:var(--s3)}
 .pile-nav button{font:500 var(--fs-14)/1 var(--sans);color:var(--ink);background:var(--surface);border:var(--border);border-radius:var(--r-pill);padding:var(--s3) var(--s4);min-height:44px;cursor:pointer}
 .pile-nav button:hover{border-color:var(--ink)}
