@@ -263,7 +263,7 @@ for s,n,c,y,_ in PLACES:
 {'<div class="album">' if RECS.get(s) else ''}<div class="grid">{grid}</div>{recs_html(s,MAPAREA[s]) if RECS.get(s) else ''}{'</div>' if RECS.get(s) else ''}</section>{foot()}</main></div>
 <div class="box" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><img src="" alt=""><button class="x" type="button">Close</button><button class="p" type="button" aria-label="Previous photo">←</button><button class="n" type="button" aria-label="Next photo">→</button><div class="c" aria-live="polite"></div></div>{JS}'''
     write(f"/photos/{s}/index.html", pg)
-write("/404.html", head("Page not found | David Pearl","Page not found")+f'<div class="layout"><div class="side">{nav("")}</div><main id="main"><h1 class="serif" style="font-size:var(--fs-31)">This page moved or doesn&#39;t exist</h1><p>Go to <a href="/">case studies</a> or <a href="/photos/">photos</a>.</p></main></div>')
+write("/404.html", head("Page not found | David Pearl","Page not found")+f'<div class="layout"><div class="side">{nav("")}</div><main id="main"><h1 class="serif" style="font-size:var(--fs-31)">This page moved or doesn&#39;t exist</h1><p>Go to <a href="/">case studies</a> or <a href="/photos/">Offline</a>.</p></main></div>')
 import design_system
 write("/design-system/index.html", design_system.page(head, nav, card, CASES, MORE, logo, foot, links))
 print("built")
@@ -275,3 +275,18 @@ for fn in ("favicon.ico","apple-touch-icon.png"):
     shutil.copy(SRCDIR+"/static/"+fn,OUT+"/"+fn)
 im=Image.open(OUT+"/photos/img/mexico-city/img-e2803.webp").convert("RGB");w,h=im.size;t=int(w*630/1200);im.crop((0,(h-t)//2,w,(h-t)//2+t)).resize((1200,630)).save(OUT+"/assets/og.jpg",quality=85)
 print("seo files written")
+
+# Cache busting: tag every /assets/ link with a short hash of the file, so a changed file always loads fresh
+import hashlib,glob as _g,re as _re
+_hc={}
+def _ver(m):
+    p=m.group(2)
+    if p not in _hc:
+        fp=OUT+p
+        _hc[p]=hashlib.md5(open(fp,"rb").read()).hexdigest()[:8] if os.path.isfile(fp) else None
+    return m.group(1)+p+(("?v="+_hc[p]) if _hc[p] else "")+m.group(3)
+for _f in _g.glob(OUT+"/**/*.html",recursive=True):
+    _t=open(_f).read()
+    _n=_re.sub(r'((?:src|href)=")(/(?:assets/[^"?#]+|favicon\.(?:svg|ico)|apple-touch-icon\.png))(")',_ver,_t)
+    _n=_re.sub(r'(url\()(/assets/[^)?#]+)(\))',_ver,_n)
+    if _n!=_t: open(_f,"w").write(_n)
