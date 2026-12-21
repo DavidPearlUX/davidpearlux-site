@@ -138,7 +138,9 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td><code>--border-strong</code></td><td>1px solid --ink</td><td>Stat tops and the next-case rule, where a line marks a conclusion</td></tr>
 <tr><td><code>--frame-shadow</code></td><td>0 0 0 1px rgba(36,33,29,.08)</td><td>A hairline that edges screenshots on the tint in case studies</td></tr>
 <tr><td><code>--shadow-lift</code></td><td>hairline plus 0 12px 32px rgba(36,33,29,.16)</td><td>Home thumbnails only: lifts the key artifact off the tint so the card reads first. Made from <code>--ink</code>, so it stays warm</td></tr>
-<tr><td><code>--shadow-lift-shape</code></td><td>drop-shadow(0 12px 16px rgba(36,33,29,.2))</td><td>The same lift as a filter, for a shaped object such as the Status Card, so the shadow follows its own corners</td></tr></table></section>
+<tr><td><code>--shadow-lift-shape</code></td><td>drop-shadow(0 12px 16px rgba(36,33,29,.2))</td><td>The same lift as a filter, for a shaped object such as the Status Card, so the shadow follows its own corners</td></tr>
+<tr><td><code>--shadow-print</code></td><td>Material 3 level 3: key 0 1px 3px at 30%, ambient 0 4px 8px 3px at 15%, in ink</td><td>Prints lower in the photo pile, which also dim to 90% brightness</td></tr>
+<tr><td><code>--shadow-print-top</code></td><td>Material 3 level 5: key 0 4px 4px at 30%, ambient 0 8px 12px 6px at 15%, in ink</td><td>The top print in the photo pile</td></tr></table></section>
 
 <section id="layout"><h2>Layout</h2>
 <table><tr><th>Token or rule</th><th>Value</th></tr>
