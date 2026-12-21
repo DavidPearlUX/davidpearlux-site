@@ -192,7 +192,7 @@ def pile():
     for e in json.load(open(SRCDIR+"/pile.json")):
         p=P[e["photo"]];r=rnd.uniform(-5,5)
         q=lambda v:html.escape(v,quote=True)
-        out.append(f'<figure class="print" style="--r:{r:.1f}deg" data-title="{q(e["title"])}" data-line="{q(e["line"])}" data-where="{q(e["where"])}" data-when="{q(e["when"])}" data-camera="{q(e["camera"])}" data-settings="{q(e["settings"])}" data-album="/photos/{e["album"]}/"><img data-src="/photos/{p["full"]}" alt="{q(p["alt"])}" width="{p["w"]}" height="{p["h"]}" draggable="false"></figure>')
+        out.append(f'<figure class="print {"pt" if p["h"]>p["w"] else "ls"}" style="--r:{r:.1f}deg" data-title="{q(e["title"])}" data-line="{q(e["line"])}" data-where="{q(e["where"])}" data-when="{q(e["when"])}" data-camera="{q(e["camera"])}" data-settings="{q(e["settings"])}" data-album="/photos/{e["album"]}/"><img data-src="/photos/{p["full"]}" alt="{q(p["alt"])}" width="{p["w"]}" height="{p["h"]}" draggable="false"></figure>')
     n=len(out)
     return f'''<section class="pile-wrap" aria-label="Photo pile"><div class="pile" tabindex="0" role="group" aria-roledescription="photo pile" aria-label="Photos, use arrow keys to flip">{"".join(out)}</div>
 <div class="pile-cap" aria-live="polite"><span class="eyebrow num"><span data-i>01</span> / {n:02d}</span><span class="serif" data-title></span><ul class="exif"><li data-where></li><li data-when></li><li data-settings></li><li data-camera></li></ul><a href="#" data-album>Open the album</a>
