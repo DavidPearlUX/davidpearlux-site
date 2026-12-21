@@ -128,10 +128,9 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td>Between places on Photos</td><td><code>--s7</code> 48 rows, <code>--s5</code> 24 columns</td></tr><tr><td>Page padding</td><td><code>--s7</code> 48, <code>--s5</code> 24 below 1024</td></tr></table></section>
 
 <section id="shape"><h2>Shape</h2>
-<div class="radius-demo"><div style="border-radius:8px"><code>--r-sm</code>&nbsp;8</div><div style="border-radius:12px;background:var(--surface);box-shadow:var(--frame-shadow)"><code>--r-device</code>&nbsp;12</div><div style="background:var(--surface);box-shadow:var(--shadow-lift)"><code>--shadow-lift</code></div><div style="border-radius:16px;background:var(--surface)"><code>--r-lg</code>&nbsp;16</div><div style="border-radius:999px"><code>--r-pill</code></div></div>
+<div class="radius-demo"><div style="border-radius:8px"><code>--r-sm</code>&nbsp;8</div><div style="background:var(--surface);box-shadow:var(--shadow-lift)"><code>--shadow-lift</code></div><div style="border-radius:16px;background:var(--surface)"><code>--r-lg</code>&nbsp;16</div><div style="border-radius:999px"><code>--r-pill</code></div></div>
 <table><tr><th>Token</th><th>Value</th><th>Use</th></tr>
-<tr><td><code>--r-sm</code></td><td>8px</td><td>Frames, heroes, photos, expanded screenshots, lightbox image</td></tr>
-<tr><td><code>--r-device</code></td><td>12px</td><td>Phone and page screenshots inside a frame</td></tr>
+<tr><td><code>--r-sm</code></td><td>8px</td><td>The tint panels behind heroes, frames and home thumbnails. Never on the photo or screenshot itself</td></tr>
 <tr><td><code>--r-lg</code></td><td>16px</td><td>Case cards</td></tr>
 <tr><td><code>--r-pill</code></td><td>999px</td><td>Reserved. Nothing uses it today</td></tr>
 <tr><td><code>--border</code></td><td>1px solid --line</td><td>All dividers</td></tr>
@@ -212,6 +211,7 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td>Export screenshots at 2x the size they display</td><td>Letting the browser scale a small image up</td></tr>
 <tr><td>Use a token</td><td>Typing a hex value or a pixel value into a rule</td></tr>
 <tr><td>Add a component here before using it twice</td><td>One-off inline styles</td></tr>
+<tr><td>Keep photos and screenshots square, unless the object itself is rounded, like the Veteran Status Card</td><td>Rounding an image in CSS, or keeping a phone frame&#39;s curved corners in a crop</td></tr>
 <tr><td>Keep clay for interaction</td><td>Using it to decorate headings or labels</td></tr></table></section>
 </main></div>'''
     return head("Design system | David Pearl", "The design tokens and components behind davidpearlux.com.") + body
