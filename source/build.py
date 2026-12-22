@@ -287,6 +287,6 @@ def _ver(m):
     return m.group(1)+p+(("?v="+_hc[p]) if _hc[p] else "")+m.group(3)
 for _f in _g.glob(OUT+"/**/*.html",recursive=True):
     _t=open(_f).read()
-    _n=_re.sub(r'((?:src|href)=")(/(?:assets/[^"?#]+|favicon\.(?:svg|ico)|apple-touch-icon\.png))(")',_ver,_t)
+    _n=_re.sub(r'((?:src|href)=")(/(?:assets/[^"?#]+|favicon\.(?:svg|ico)|apple-touch-icon\.png|resume\.pdf))(")',_ver,_t)
     _n=_re.sub(r'(url\()(/assets/[^)?#]+)(\))',_ver,_n)
     if _n!=_t: open(_f,"w").write(_n)
