@@ -135,7 +135,7 @@ def shot(im):
 more='<div class="more">'+"".join(f'<details><summary><span class="who">{logo(c)}<small>{y}</small></span><span class="tt"><b>{h}</b><span>{pj}</span></span><i class="plus" aria-hidden="true"></i></summary><div class="body">'+"".join(f"<p>{x}</p>" for x in ps[:-1])+f'<p class="payoff">{ps[-1]}</p>'+(shot(im) if im else '')+'</div></details>' for c,y,h,pj,ps,im in MORE)+'</div>'
 TITLE="David Pearl, Staff Product Designer and UX Researcher"
 home=head(TITLE,"Staff product designer. Nine years designing health services for the government, from usability studies to the flows that come out of them.")+f'''<div class="layout"><div class="side">{nav("Work")}
-<div class="name"><h1>David Pearl</h1><div class="role">Staff Product Designer and UX Researcher</div></div>
+<div class="name"><h1>David Pearl</h1><div class="role">Staff Product Designer and UX&nbsp;Researcher</div></div>
 <p class="lede">I&#39;ve spent nine years researching and designing health services for the government. I plan and run the studies, then turn what people do into decisions teams ship.</p>
 <p class="intro">Right now I lead research and design for how Veterans book medical appointments with the Department of Veterans Affairs, including an AI scheduling assistant.</p>
 <p class="intro aside">{ASIDE}</p>{links}
@@ -227,7 +227,7 @@ def aside_ph(cur):
     albums='' if cur is None else '<nav class="albums" aria-label="Places">'+"".join(f'<a href="/photos/{s}/"{" aria-current=\"page\"" if s==cur else ""}><span>{n}</span><span class="muted num">{y}</span></a>' for s,n,c,y,_ in PLACES)+'</nav>'
     return f'''<div class="side">{nav(PH)}{name}
 <p class="lede">Pictures from the places I travel{", and the pots I make" if CERAMICS else ""}.</p>
-<p class="meta intro">Shot on a Sony a6000 with a Sigma 30mm lens, or an iPhone 15 Pro with the Camera app by Not Boring Software.</p>
+<p class="meta intro">Shot on a Sony a6000 with a Sigma 30mm lens, or an iPhone 15 Pro.</p>
 {albums}{links}<div class="loc meta">Denver, Colorado</div></div>'''
 STACKJS='<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("[data-stack]").forEach(function(st){var im=st.querySelectorAll("img"),i=0,t=null;if(im.length<2)return;function go(n){im[i].classList.remove("on");i=n%im.length;im[i].classList.add("on")}function start(){if(t)return;go(i+1);t=setInterval(function(){go(i+1)},2400)}function stop(){clearInterval(t);t=null;go(0)}var a=st.closest("a");if(matchMedia("(hover: hover)").matches){a.addEventListener("pointerenter",start);a.addEventListener("pointerleave",stop);a.addEventListener("focus",start);a.addEventListener("blur",stop)}else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();var n=0;var r=setInterval(function(){go(i+1);if(++n>=im.length){clearInterval(r)}},2400)}},{threshold:.6});io.observe(st)}})})();</script>'
 
