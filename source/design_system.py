@@ -17,7 +17,7 @@ TYPE = [
     ("Display", "Case study H1", "Newsreader 400", "40 / 1.1", "-0.015em", "18ch", "31 / 1.15 below 1024",
      '<p style="font-family:var(--serif);font-size:40px;line-height:1.1;letter-spacing:-.015em;max-width:18ch">Nearly doubled scheduling completion</p>'),
     ("Name", "Home H1 and role", "Newsreader 500 / 400", "31 / 1.2", "-0.005em", "none", "Role drops to 25",
-     '<div class="name" style="margin:0"><div class="n">David Pearl</div><div class="role">Staff Product Designer</div></div>'),
+     '<div class="name" style="margin:0"><div class="n">David Pearl</div><div class="role">Staff Product Designer and UX Researcher</div></div>'),
     ("H2", "Case study sections", "Newsreader 500", "25 / 1.2", "0", "600px", "same",
      '<h2 style="font-size:25px;line-height:1.2">What I found</h2>'),
     ("Card title", "Case cards", "Newsreader 400", "25 / 1.2", "-0.005em", "none", "20 / 1.3 below 640",
