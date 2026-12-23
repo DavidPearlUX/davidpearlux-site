@@ -195,6 +195,7 @@ def pot(k,n,d):
 SHELF='<ul class="shelf">'+"".join(pot(k,n,d) for k,(n,d) in enumerate(POTS))+'</ul>'
 TOGGLEJS='<script>(function(){var bs=[].slice.call(document.querySelectorAll(".seg button"));function show(id,push){bs.forEach(function(b){var on=b.dataset.p===id;b.setAttribute("aria-pressed",on);document.getElementById(b.dataset.p).hidden=!on});if(push)history.replaceState(null,"","#"+id)}bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.p,1)})});if(location.hash==="#ceramics")show("ceramics");document.querySelectorAll(".pot button").forEach(function(b){b.addEventListener("click",function(){var li=b.parentNode,on=li.classList.toggle("open");document.querySelectorAll(".pot.open").forEach(function(o){if(o!==li)o.classList.remove("open")})})})})();</script>'
 
+PILE=False  # photo pile hidden; set True to bring it back
 def pile():
     import random
     P={p["full"].split("/")[-1][:-5]:p for p in data["photos"]}
@@ -252,7 +253,7 @@ def stack(s,cv):
 idx="".join(f'<a class="place{" feature" if k==0 and len(PLACES)%2 else ""}" href="/photos/{s}/">{stack(s,cv)}<div><h3 class="serif">{n}</h3><div class="serif sub">{c}</div><div class="meta">{y}. {sum(1 for p in data["photos"] if p["album"]==s)} photos</div></div></a>' for k,(s,n,c,y,cv) in enumerate(PLACES))
 SEG='<div class="seg" role="group" aria-label="Show"><button type="button" data-p="photos" aria-pressed="true">Photos</button><button type="button" data-p="ceramics" aria-pressed="false">Ceramics</button></div>' if CERAMICS else ''
 CER=f'<section class="col-24" id="ceramics" hidden><div class="cer-h"><h2 class="sec-h">Ceramics</h2><p class="meta">Placeholders until the real pieces are photographed.</p></div>{SHELF}</section>' if CERAMICS else ''
-write("/photos/index.html", head("Offline | David Pearl","Photos from the places David Pearl travels.")+f'<div class="layout">{aside_ph(None)}<main id="main">{SEG}<div id="photos">{pile()}<section class="col-24"><h2 class="sec-h">Albums</h2><div class="places">{idx}</div></section></div>{CER}{foot()}</main></div>'+STACKJS+(TOGGLEJS if CERAMICS else "")+PILEJS)
+write("/photos/index.html", head("Offline | David Pearl","Photos from the places David Pearl travels.")+f'<div class="layout">{aside_ph(None)}<main id="main">{SEG}<div id="photos">{pile() if PILE else ""}<section class="col-24"><h2 class="sec-h">Albums</h2><div class="places">{idx}</div></section></div>{CER}{foot()}</main></div>'+STACKJS+(TOGGLEJS if CERAMICS else "")+(PILEJS if PILE else ""))
 JS='''<script>(function(){var b=[].slice.call(document.querySelectorAll(".grid button")),box=document.querySelector(".box"),img=box.querySelector("img"),cap=box.querySelector(".c"),i=0,last;
 function show(n){i=(n+b.length)%b.length;img.style.opacity=0;var s=b[i].dataset.full;var pre=new Image();pre.onload=function(){img.src=s;img.style.opacity=1};pre.src=s;img.alt=b[i].querySelector("img").alt;cap.textContent=(i+1)+" of "+b.length}
 function open(n){last=document.activeElement;show(n);box.hidden=false;box.querySelector(".x").focus();document.body.style.overflow="hidden"}
