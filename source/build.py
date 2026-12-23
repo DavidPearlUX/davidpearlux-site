@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="preload" href="/assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">{GA}</head><body><a class="skip" href="#main">Skip to content</a>'''
 PH="Offline"
-CERAMICS=False  # turn on once the pots are photographed
+CERAMICS=True  # turn on once the pots are photographed
 MARK="M28.16 10.86C29.41 13.87 28.53 18.83 26.90 21.92C25.27 25.01 21.61 28.76 18.38 29.39C15.14 30.02 9.88 28.01 7.47 25.68C5.06 23.35 3.80 18.84 3.91 15.41C4.03 11.98 5.59 7.05 8.17 5.13C10.75 3.20 16.07 2.91 19.40 3.87C22.73 4.82 26.91 7.85 28.16 10.86Z"
 def nav(cur):
     items=[("Work","/"),(PH,"/photos/"),("Resume","/resume.pdf")]
