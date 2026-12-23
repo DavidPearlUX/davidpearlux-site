@@ -150,7 +150,7 @@ def page(head, nav, card, CASES, MORE, logo, foot, links):
 <tr><td>Case thumbnail</td><td>aspect-ratio 4/3 on <code>--tint</code>, the study&rsquo;s key artifact large with no added rounding. Screens run off the bottom edge; a physical object such as the Status Card sits centered at a slight angle</td></tr><tr><td>Decision frame</td><td>aspect-ratio 5/4</td></tr><tr><td>Case hero</td><td>Height set by the screens, 48px padding (24px below 640). Shows every screen whole</td></tr>
 <tr><td>Place cover</td><td>4/3, 16/9 when featured</td></tr></table>
 <table><tr><th>Width</th><th>What changes</th></tr>
-<tr><td>1280 and up</td><td>Sidebar plus two-column case cards</td></tr>
+<tr><td>1280 and up</td><td>Sidebar plus two-column case cards. With an odd number of cards, the first spans the row with its image beside the text</td></tr>
 <tr><td>1024 to 1279</td><td>Sidebar stays. Cards go to one column with the image beside the text</td></tr>
 <tr><td>640 to 1023</td><td>Sidebar moves to the top, nav sticks. Cards keep image beside text</td></tr>
 <tr><td>Below 640</td><td>Cards stack. Hero shows two screens. Contact moves to the footer</td></tr></table></section>
