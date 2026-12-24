@@ -224,7 +224,7 @@ pile.addEventListener("pointerup",end);pile.addEventListener("pointercancel",end
 lay();if(!rm){ps.slice(0,SH).forEach(function(f,k){f.style.opacity=0;f.style.translate="calc(-50% + 0px) calc(-50% + 40px)"});requestAnimationFrame(function(){requestAnimationFrame(function(){ps.forEach(function(f){f.classList.add("settle")});ps.slice(0,SH).forEach(function(f,k){f.style.transitionDelay=(k*90)+"ms"});lay();setTimeout(function(){ps.forEach(function(f){f.style.transitionDelay=""})},900)})})}})();</script>'''
 def aside_ph(cur):
     name=f'<div class="name"><h1>{PH}</h1><div class="role">David Pearl</div></div>' if cur is None else f'<div class="name"><div class="n">{PH}</div><div class="role">David Pearl</div></div>'
-    albums='' if cur is None else '<nav class="albums" aria-label="Places">'+"".join(f'<a href="/photos/{s}/"{" aria-current=\"page\"" if s==cur else ""}><span>{n}</span><span class="muted num">{y}</span></a>' for s,n,c,y,_ in PLACES)+'</nav>'
+    albums='' if cur is None else '<nav class="albums" aria-label="Places">'+"".join(f'<a href="/photos/{s}/"{" aria-current=\"page\"" if s==cur else ""}><span>{n+(", "+c if sum(1 for P in PLACES if P[1]==n)>1 else "")}</span><span class="muted num">{y}</span></a>' for s,n,c,y,_ in PLACES)+'</nav>'
     return f'''<div class="side">{nav(PH)}{name}
 <p class="lede">Pictures from the places I travel{", and the pots I make" if CERAMICS else ""}.</p>
 <p class="meta intro">Shot on a Sony a6000 with a Sigma 30mm lens, or an iPhone 15 Pro.</p>
