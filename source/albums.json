@@ -150,7 +150,21 @@
   "country": "Kyoto",
   "year": "2026",
   "cover": "dsc08745-graded",
-  "mapArea": "Kyoto"
+  "mapArea": "Kyoto",
+  "recs": [
+   {
+    "label": "Eat",
+    "items": [
+     "Gion Duck Noodle"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
+     "Beams"
+    ]
+   }
+  ]
  },
  {
   "slug": "prague",
