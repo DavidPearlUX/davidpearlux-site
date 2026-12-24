@@ -20,20 +20,25 @@
    {
     "label": "Drink",
     "items": [
-     "El Minutito Caf\u00e9",
+     "El Minutito Café",
      "Tostador 1",
      "Owl Bar",
      "Cucurucho"
     ]
    },
    {
-    "label": "Do",
+    "label": "See",
     "items": [
      "Frida Kahlo's house",
      "Lucha libre show",
-     "Anthropology Museum",
+     "Anthropology Museum"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
      "Utilitario Mexicano",
-     "San Germ\u00e1n Cer\u00e1mica",
+     "San Germán Cerámica",
      "A Mesa Puesta"
     ]
    }
@@ -51,7 +56,7 @@
     "label": "Eat",
     "items": [
      "Bar Pimentel",
-     "Chocolater\u00eda San Gin\u00e9s",
+     "Chocolatería San Ginés",
      "The Paella Club",
      "Lamiak Cava Baja",
      "Lluritu",
@@ -62,19 +67,29 @@
    {
     "label": "Drink",
     "items": [
-     "La Santor\u00eda Cocktail Bar",
+     "La Santoría Cocktail Bar",
      "Petit Nomad",
-     "Pan y Pepinillos Caf\u00e9"
+     "Pan y Pepinillos Café"
     ]
    },
    {
-    "label": "Do",
+    "label": "See",
     "items": [
-     "Park G\u00fcell",
-     "Museo del Prado",
+     "Park Güell",
+     "Museo del Prado"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
      "Scalpers",
-     "El Corte Ingl\u00e9s",
-     "Zara Origins",
+     "El Corte Inglés",
+     "Zara Origins"
+    ]
+   },
+   {
+    "label": "Stay",
+    "items": [
      "Hotel Pulitzer"
     ]
    }
@@ -111,9 +126,14 @@
     ]
    },
    {
-    "label": "Do",
+    "label": "See",
     "items": [
-     "Yoyogi Park",
+     "Yoyogi Park"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
      "The North Face Purple Label",
      "Beams",
      "Loft",
@@ -142,7 +162,7 @@
    {
     "label": "Eat",
     "items": [
-     "Kant\u00fdna",
+     "Kantýna",
      "The Eatery",
      "Pork's"
     ]
@@ -150,16 +170,26 @@
    {
     "label": "Drink",
     "items": [
-     "Caf\u00e9 Rudolf",
+     "Café Rudolf",
      "Hemingway Bar"
     ]
    },
    {
-    "label": "Do",
+    "label": "See",
     "items": [
      "Prague Castle",
-     "National Gallery",
-     "Situs Furniture",
+     "National Gallery"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
+     "Situs Furniture"
+    ]
+   },
+   {
+    "label": "Stay",
+    "items": [
      "Golden Angel Suites"
     ]
    }
@@ -176,7 +206,7 @@
    {
     "label": "Eat",
     "items": [
-     "Caf\u00e9 Clock",
+     "Café Clock",
      "Fried seafood, stall 14|Jemaa el-Fnaa, Marrakesh",
      "Snails, stall 3|Jemaa el-Fnaa, Marrakesh",
      "L'mida",
@@ -187,18 +217,28 @@
    {
     "label": "Drink",
     "items": [
-     "Caf\u00e9 des \u00c9pices",
+     "Café des Épices",
      "Bacha Coffee"
     ]
    },
    {
-    "label": "Do",
+    "label": "See",
     "items": [
      "Jardin Majorelle",
-     "YSL Museum|Mus\u00e9e Yves Saint Laurent, Marrakesh",
-     "Bahia Palace",
+     "YSL Museum|Musée Yves Saint Laurent, Marrakesh",
+     "Bahia Palace"
+    ]
+   },
+   {
+    "label": "Shop",
+    "items": [
      "Mustapha Blaoui",
-     "Leather Cherif",
+     "Leather Cherif"
+    ]
+   },
+   {
+    "label": "Stay",
+    "items": [
      "Riad Merriem",
      "Dar Tanja|Dar Tanja, Tangier"
     ]
