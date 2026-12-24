@@ -211,6 +211,14 @@
   "mapArea": "Prague"
  },
  {
+  "slug": "utah",
+  "name": "Utah",
+  "country": "Arches and Canyonlands",
+  "year": "2025",
+  "cover": "dsc08190",
+  "mapArea": "Moab, Utah"
+ },
+ {
   "slug": "marrakesh",
   "name": "Morocco",
   "country": "Marrakesh, Tangier, and Chefchaouen",
