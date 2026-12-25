@@ -113,7 +113,8 @@
      "A Happy Pancake",
      "IPPUDO",
      "Amam Dacotan",
-     "FamilyMart"
+     "FamilyMart",
+     "Sumibiyaki Lily|Sumibiyaki Lily Shinjuku Tokyo"
     ]
    },
    {
@@ -155,13 +156,41 @@
    {
     "label": "Eat",
     "items": [
-     "Gion Duck Noodle"
+     "Gion Duck Noodle",
+     "Hikiniku to Come|Hikiniku to Come Kyoto",
+     "Ao Onigiri",
+     "Sumi Roman",
+     "Kyoto Tempura Ten no Meshi|Kyoto Tempura Ten no Meshi Gion honten"
+    ]
+   },
+   {
+    "label": "Drink",
+    "items": [
+     "Mstand|Mstand coffee Kyoto",
+     "% Arabica|% Arabica Kyoto",
+     "Stand Umineko|Stand Umineko Koto Kyoto"
+    ]
+   },
+   {
+    "label": "See",
+    "items": [
+     "Fushimi Inari",
+     "Ryosoku-in|Ryosokuin Temple Kyoto",
+     "Kinkaku-ji"
     ]
    },
    {
     "label": "Shop",
     "items": [
-     "Beams"
+     "Beams",
+     "Nanga|NANGA SHOP KYOTO",
+     "Kyukyodo|Kyukyodo Kyoto honten"
+    ]
+   },
+   {
+    "label": "Stay",
+    "items": [
+     "The Gate Hotel Kyoto Takasegawa|THE GATE HOTEL Kyoto Takasegawa by HULIC"
     ]
    }
   ]
